@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f1e9">
-  <meta name="description" content="The practical Ghost Vault field journal: install, run, connect devices over your LAN, and keep your family's files safe.">
-  <title>Ghost Vault — Field Journal</title>
+  <meta name="description" content="The practical Vaulter field journal: install, run, connect devices over your LAN, and keep your family's files safe.">
+  <title>Vaulter — Field Journal</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -13,9 +13,9 @@
   <div class="reading-progress" id="reading-progress"></div>
   <div class="site-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#top" aria-label="Ghost Vault field journal home">
+      <a class="brand" href="#top" aria-label="Vaulter field journal home">
         <span class="brand-symbol">G<span>V</span></span>
-        <span class="brand-wordmark">GHOST VAULT<span>FIELD JOURNAL / 001</span></span>
+        <span class="brand-wordmark">Vaulter<span>FIELD JOURNAL / 001</span></span>
       </a>
       <div class="sidebar-rule"></div>
       <div class="side-label">THE JOURNAL</div>
@@ -54,7 +54,7 @@
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-line"></span> A PRACTICAL GUIDE / EDITION 01</div>
             <h1>Your home.<br><em>Your network.</em><br>Your vault.</h1>
-            <p class="hero-lede">A friendly field journal for setting up Ghost Vault, connecting the phones and computers in your home, and keeping every file where it belongs.</p>
+            <p class="hero-lede">A friendly field journal for setting up Vaulter, connecting the phones and computers in your home, and keeping every file where it belongs.</p>
             <div class="hero-actions">
               <a class="primary-button" href="#install">Begin the setup <span>↘</span></a>
               <a class="text-button" href="#connect">I already installed it <span>→</span></a>
@@ -81,7 +81,7 @@
         </div>
 
         <section class="chapter" id="start-guide">
-          <div class="chapter-heading"><div class="chapter-kicker">BEFORE YOU BEGIN <span>— FIELD NOTE 00</span></div><h2>First, know the three parts.</h2><p>Ghost Vault is easier to use when you know which machine does what. One computer hosts the vault; other devices simply visit it.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">BEFORE YOU BEGIN <span>— FIELD NOTE 00</span></div><h2>First, know the three parts.</h2><p>Vaulter is easier to use when you know which machine does what. One computer hosts the vault; other devices simply visit it.</p></div>
           <div class="three-parts">
             <article class="part-card"><div class="part-number">A</div><div class="part-icon">▣</div><h3>The host</h3><p>The Windows, Mac, or Linux computer running Docker. It stores the family's database and files.</p><span class="part-tag">DOCKER RUNS HERE</span></article>
             <article class="part-card"><div class="part-number">B</div><div class="part-icon">⌘</div><h3>The control panel</h3><p>A private page on the host. It starts and stops the vault and shows the session access code.</p><span class="part-tag">HOST ONLY · 6061</span></article>
@@ -91,7 +91,7 @@
         </section>
 
         <section class="chapter" id="install">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 01 <span>— PREPARE THE HOST</span></div><h2>Put the vault on your computer.</h2><p>Choose the operating system of the computer that will host the files. Family members do not need to install Docker or Ghost Vault.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 01 <span>— PREPARE THE HOST</span></div><h2>Put the vault on your computer.</h2><p>Choose the operating system of the computer that will host the files. Family members do not need to install Docker or Vaulter.</p></div>
           <div class="os-switcher-wrap"><div class="os-switcher-label">I AM USING</div><div class="os-switcher" role="tablist" aria-label="Choose your operating system">
             <button class="os-tab active" role="tab" aria-selected="true" data-os="windows"><span>⊞</span> Windows</button>
             <button class="os-tab" role="tab" aria-selected="false" data-os="mac"><span>◉</span> macOS</button>
@@ -171,19 +171,19 @@ docker compose up -d</code></pre><button class="copy-button" data-copy="compose-
         </section>
 
         <section class="chapter" id="connect">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 03 <span>— BRING THE HOUSEHOLD IN</span></div><h2>Connect another device.</h2><p>Family devices do not install Docker, Node.js, or the Ghost Vault app. They open a browser link on the same private network.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 03 <span>— BRING THE HOUSEHOLD IN</span></div><h2>Connect another device.</h2><p>Family devices do not install Docker, Node.js, or the Vaulter app. They open a browser link on the same private network.</p></div>
           <div class="connect-steps">
             <div class="connect-step"><span>01</span><div><strong>Find the host's LAN IP</strong><p>Use the Wi-Fi/Ethernet IPv4 from the host operating system. Choose the physical network adapter, not a Docker or WSL virtual adapter.</p></div></div>
             <div class="connect-step"><span>02</span><div><strong>Open the Vault on port 6060</strong><p>On the phone or other computer, enter the host's IP in its browser:</p><div class="url-example">http://<b>HOST-LAN-IP</b>:6060</div><p>Example only: <code>http://192.168.1.4:6060</code>.</p></div></div>
             <div class="connect-step"><span>03</span><div><strong>Scan the QR or enter the access code</strong><p>Use the QR code from the host control panel when available. Otherwise open the address manually and enter the eight-digit session code.</p></div></div>
           </div>
-          <div class="example-note"><b>Browser traffic uses TCP 6060.</b> UDP 41234 is used for optional Ghost Vault host/peer discovery; a phone opening the dashboard does not depend on UDP discovery.</div>
+          <div class="example-note"><b>Browser traffic uses TCP 6060.</b> UDP 41234 is used for optional Vaulter host/peer discovery; a phone opening the dashboard does not depend on UDP discovery.</div>
           <div class="journal-callout soft"><span class="callout-mark">↗</span><div><strong>One network, two different ports</strong><p><code>localhost:6061</code> is for the host's control panel. <code>HOST-LAN-IP:6060</code> is for family devices. Never send the 6061 address to a phone.</p></div></div>
         </section>
 
         <section class="chapter" id="firewall">
           <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 04 <span>— WHEN THE DOOR IS CLOSED</span></div><h2>Allow the LAN connection.</h2><p>Publishing port 6060 in Docker makes it available on the host's network interfaces. The operating system firewall can still block incoming connections. Choose the host OS and follow its instructions.</p></div>
-          <div class="firewall-intro"><div class="firewall-emblem">⌑</div><div><strong>Only open what Ghost Vault needs.</strong><p>Allow inbound TCP port <code>6060</code> from your trusted local network. Keep TCP <code>6061</code> bound to <code>127.0.0.1</code>.</p></div></div>
+          <div class="firewall-intro"><div class="firewall-emblem">⌑</div><div><strong>Only open what Vaulter needs.</strong><p>Allow inbound TCP port <code>6060</code> from your trusted local network. Keep TCP <code>6061</code> bound to <code>127.0.0.1</code>.</p></div></div>
           <div class="os-content active" data-os-panel="windows">
             <div class="command-card"><div class="command-head"><span>WINDOWS / CHECK THE NETWORK PROFILE</span><span class="command-kind">ADMIN NOT REQUIRED</span></div><pre><code>Get-NetConnectionProfile</code></pre><button class="copy-button" data-copy="Get-NetConnectionProfile">Copy command <span>▢</span></button><p class="subtle-note">Use the Private profile only for a network you trust, such as your home Wi-Fi. Do not change a public café or airport network to Private.</p><div class="example-note"><b>Only if this is your trusted home network and it is currently Public:</b><pre><code>Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private</code></pre><button class="copy-button" data-copy="Set-NetConnectionProfile -InterfaceAlias &quot;Wi-Fi&quot; -NetworkCategory Private">Copy command <span>▢</span></button></div></div>
             <div class="command-card"><div class="command-head"><span>WINDOWS / ALLOW DOCKER DESKTOP</span><span class="command-kind">POWERSHELL · RUN AS ADMINISTRATOR</span></div><p>This creates a private-network rule for Docker Desktop's backend, scoped to the local subnet and TCP 6060.</p><pre><code>$backend = (Get-CimInstance Win32_Process `
@@ -195,15 +195,15 @@ if (-not $backend) {
 }
 
 New-NetFirewallRule `
-  -DisplayName "Ghost Vault Docker LAN 6060" `
+  -DisplayName "Vaulter Docker LAN 6060" `
   -Direction Inbound `
   -Action Allow `
   -Program $backend `
   -Protocol TCP `
   -LocalPort 6060 `
   -RemoteAddress LocalSubnet `
-  -Profile Private</code></pre><button class="copy-button" data-copy="$backend = (Get-CimInstance Win32_Process `\n  -Filter &quot;Name='com.docker.backend.exe'&quot; |\n  Select-Object -First 1 -ExpandProperty ExecutablePath)\n\nif (-not $backend) {\n  throw &quot;Docker Desktop backend was not found. Start Docker Desktop first.&quot;\n}\n\nNew-NetFirewallRule `\n  -DisplayName &quot;Ghost Vault Docker LAN 6060&quot; `\n  -Direction Inbound `\n  -Action Allow `\n  -Program $backend `\n  -Protocol TCP `\n  -LocalPort 6060 `\n  -RemoteAddress LocalSubnet `\n  -Profile Private">Copy firewall rule <span>▢</span></button></div>
-            <div class="command-card compact-command"><div class="command-head"><span>WINDOWS / REMOVE THE RULE LATER</span><span class="command-kind">POWERSHELL · ADMIN</span></div><pre><code>Remove-NetFirewallRule -DisplayName "Ghost Vault Docker LAN 6060"</code></pre><button class="copy-button" data-copy="Remove-NetFirewallRule -DisplayName &quot;Ghost Vault Docker LAN 6060&quot;">Copy command <span>▢</span></button></div>
+  -Profile Private</code></pre><button class="copy-button" data-copy="$backend = (Get-CimInstance Win32_Process `\n  -Filter &quot;Name='com.docker.backend.exe'&quot; |\n  Select-Object -First 1 -ExpandProperty ExecutablePath)\n\nif (-not $backend) {\n  throw &quot;Docker Desktop backend was not found. Start Docker Desktop first.&quot;\n}\n\nNew-NetFirewallRule `\n  -DisplayName &quot;Vaulter Docker LAN 6060&quot; `\n  -Direction Inbound `\n  -Action Allow `\n  -Program $backend `\n  -Protocol TCP `\n  -LocalPort 6060 `\n  -RemoteAddress LocalSubnet `\n  -Profile Private">Copy firewall rule <span>▢</span></button></div>
+            <div class="command-card compact-command"><div class="command-head"><span>WINDOWS / REMOVE THE RULE LATER</span><span class="command-kind">POWERSHELL · ADMIN</span></div><pre><code>Remove-NetFirewallRule -DisplayName "Vaulter Docker LAN 6060"</code></pre><button class="copy-button" data-copy="Remove-NetFirewallRule -DisplayName &quot;Vaulter Docker LAN 6060&quot;">Copy command <span>▢</span></button></div>
           </div>
           <div class="os-content" data-os-panel="mac">
             <div class="command-card"><div class="command-head"><span>macOS / FIND THE DOCKER BACKEND</span><span class="command-kind">TERMINAL</span></div><pre><code>BACKEND="/Applications/Docker.app/Contents/MacOS/com.docker.backend"
@@ -231,7 +231,7 @@ sudo firewall-cmd --zone=docker --list-all</code></pre><button class="copy-butto
         </section>
 
         <section class="chapter" id="lan-helper">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>When Ghost Vault runs in Docker, the container sees its own virtual network—not the host computer's Wi-Fi adapter. The optional host helper finds the host's private IPv4 address and registers it with the control panel over localhost.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>When Vaulter runs in Docker, the container sees its own virtual network—not the host computer's Wi-Fi adapter. The optional host helper finds the host's private IPv4 address and registers it with the control panel over localhost.</p></div>
           <div class="helper-card"><div class="helper-header"><span class="helper-chip">OPTIONAL / DOCKER HOST</span><span class="helper-lang">GO · WINDOWS · macOS · LINUX</span></div><h3>Build the helper from the feature branch</h3><p>Prebuilt binaries will be linked from GitHub Releases when a release containing the helper is published. Until then, build it from the feature branch with Go 1.23 or newer.</p>
             <div class="os-content active" data-os-panel="windows">
               <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
@@ -276,7 +276,7 @@ go build -o ghost-vault-lan .
           <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 07 <span>— THE IMPORTANT PART</span></div><h2>Your data is not your image.</h2><p>Docker keeps the application image, the running container, and the persistent volume separate. That separation is what lets you update the app without losing family files.</p></div>
           <div class="storage-diagram">
             <div class="storage-item image"><span class="storage-icon">▧</span><div><strong>Image</strong><p>Application code and dependencies</p><small>Can be replaced during an update</small></div></div>
-            <div class="storage-item container"><span class="storage-icon">▣</span><div><strong>Container</strong><p>The running Ghost Vault process</p><small>Can be removed and recreated</small></div></div>
+            <div class="storage-item container"><span class="storage-icon">▣</span><div><strong>Container</strong><p>The running Vaulter process</p><small>Can be removed and recreated</small></div></div>
             <div class="storage-item volume"><span class="storage-icon">▤</span><div><strong>Named volume</strong><p><code>ghost-vault-data</code> mounted at <code>/app/data</code></p><small>Holds database, CAS files, settings and session key</small></div></div>
           </div>
           <div class="journal-callout danger"><span class="callout-mark">!</span><div><strong>Never delete your volume by accident.</strong><p><code>docker rm -f ghost-vault</code> removes the container. <code>docker volume rm ghost-vault-data</code> deletes the stored vault data. They are not the same operation.</p></div></div>
@@ -332,8 +332,8 @@ docker logs --tail 100 ghost-vault
 docker volume inspect ghost-vault-data</code></pre><button class="copy-button" data-copy="docker ps --filter name=ghost-vault\ndocker port ghost-vault\ndocker logs --tail 100 ghost-vault\ndocker volume inspect ghost-vault-data">Copy diagnostics <span>▢</span></button></div>
         </section>
 
-        <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Ghost Vault Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
-        <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Ghost Vault repository README, package scripts and Docker configuration.</span><span>LAST PREPARED · NOV 2026</span></div>
+        <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Vaulter Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
+        <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Vaulter repository README, package scripts and Docker configuration.</span><span>LAST PREPARED · NOV 2026</span></div>
       </div>
     </main>
   </div>
