@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="The practical Ghost Vault field journal: install, run, connect devices over your LAN, and keep your family's files safe.">
+  <title>Ghost Vault — Field Journal</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+  <div class="site-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#top" aria-label="Ghost Vault field journal home">
+        <span class="brand-symbol">G<span>V</span></span>
+        <span class="brand-wordmark">GHOST VAULT<span>FIELD JOURNAL / 001</span></span>
+      </a>
+      <div class="sidebar-rule"></div>
+      <div class="side-label">THE JOURNAL</div>
+      <nav class="journal-nav" id="journal-nav" aria-label="Documentation chapters">
+        <a class="nav-link active" href="#start"><span class="nav-number">00</span><span>Start here</span></a>
+        <a class="nav-link" href="#install"><span class="nav-number">01</span><span>Install the host</span></a>
+        <a class="nav-link" href="#first-run"><span class="nav-number">02</span><span>Your first session</span></a>
+        <a class="nav-link" href="#connect"><span class="nav-number">03</span><span>Connect other devices</span></a>
+        <a class="nav-link" href="#firewall"><span class="nav-number">04</span><span>Firewall &amp; LAN access</span></a>
+        <a class="nav-link" href="#lan-helper"><span class="nav-number">05</span><span>LAN helper</span></a>
+        <a class="nav-link" href="#daily-use"><span class="nav-number">06</span><span>Daily commands</span></a>
+        <a class="nav-link" href="#keep-safe"><span class="nav-number">07</span><span>Keep your files safe</span></a>
+        <a class="nav-link" href="#update"><span class="nav-number">08</span><span>Update &amp; publish</span></a>
+        <a class="nav-link" href="#native"><span class="nav-number">09</span><span>Run without Docker</span></a>
+        <a class="nav-link" href="#troubleshoot"><span class="nav-number">10</span><span>Troubleshooting</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong>Local-first by design</strong><p>Your vault lives on the host computer. Family devices use a browser on the same trusted network.</p></div></div>
+        <a class="side-external" href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">GitHub repository <span>↗</span></a>
+        <a class="side-external" href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub image <span>↗</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>DOCUMENTATION</span><span class="crumb-slash">/</span><span>HOST &amp; HOUSEHOLD</span></div>
+        <div class="top-actions">
+          <label class="search-box" for="doc-search"><span>⌕</span><input id="doc-search" type="search" placeholder="Search the journal" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <a class="github-link" href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer" aria-label="Open GitHub repository">↗</a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="hero" id="start">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A PRACTICAL GUIDE / EDITION 01</div>
+            <h1>Your home.<br><em>Your network.</em><br>Your vault.</h1>
+            <p class="hero-lede">A friendly field journal for setting up Ghost Vault, connecting the phones and computers in your home, and keeping every file where it belongs.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#install">Begin the setup <span>↘</span></a>
+              <a class="text-button" href="#connect">I already installed it <span>→</span></a>
+            </div>
+            <div class="hero-meta"><span><i class="meta-dot"></i> LOCAL NETWORK</span><span>ABOUT 12 MINUTES</span><span>NO BACKEND REQUIRED</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
+            <div class="vault-illustration">
+              <div class="vault-top"><span></span><span></span><span></span><b>GV / 01</b></div>
+              <div class="vault-door"><div class="vault-ring"><div class="vault-core">G</div></div><div class="vault-bolts"><i></i><i></i><i></i><i></i></div></div>
+              <div class="vault-caption">PRIVATE STORAGE / ON YOUR TERMS</div>
+            </div>
+            <div class="art-note note-top"><span>01 / HOST</span><strong>Your computer</strong></div>
+            <div class="art-note note-bottom"><span>02 / CLIENTS</span><strong>Everyone you trust</strong></div>
+            <div class="art-stamp">EST.<br>LOCAL</div>
+          </div>
+        </section>
+
+        <div class="quick-facts">
+          <div><span class="fact-icon">⌂</span><span><strong>One host</strong><small>The computer holding the files</small></span></div>
+          <div><span class="fact-icon">⌘</span><span><strong>Any browser</strong><small>Phones and computers connect</small></span></div>
+          <div><span class="fact-icon">◫</span><span><strong>Persistent storage</strong><small>Files survive container updates</small></span></div>
+        </div>
+
+        <section class="chapter" id="start-guide">
+          <div class="chapter-heading"><div class="chapter-kicker">BEFORE YOU BEGIN <span>— FIELD NOTE 00</span></div><h2>First, know the three parts.</h2><p>Ghost Vault is easier to use when you know which machine does what. One computer hosts the vault; other devices simply visit it.</p></div>
+          <div class="three-parts">
+            <article class="part-card"><div class="part-number">A</div><div class="part-icon">▣</div><h3>The host</h3><p>The Windows, Mac, or Linux computer running Docker. It stores the family's database and files.</p><span class="part-tag">DOCKER RUNS HERE</span></article>
+            <article class="part-card"><div class="part-number">B</div><div class="part-icon">⌘</div><h3>The control panel</h3><p>A private page on the host. It starts and stops the vault and shows the session access code.</p><span class="part-tag">HOST ONLY · 6061</span></article>
+            <article class="part-card"><div class="part-number">C</div><div class="part-icon">▧</div><h3>Family devices</h3><p>Phones, tablets, and laptops on the same Wi-Fi. They open the dashboard in a normal browser.</p><span class="part-tag">LAN · 6060</span></article>
+          </div>
+          <div class="journal-callout"><span class="callout-mark">✳</span><div><strong>The one rule to remember</strong><p>Port <code>6060</code> is for family devices. Port <code>6061</code> is only for the host computer. Never expose the control panel to your Wi-Fi or the public internet.</p></div></div>
+        </section>
+
+        <section class="chapter" id="install">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 01 <span>— PREPARE THE HOST</span></div><h2>Put the vault on your computer.</h2><p>Choose the operating system of the computer that will host the files. Family members do not need to install Docker or Ghost Vault.</p></div>
+          <div class="os-switcher-wrap"><div class="os-switcher-label">I AM USING</div><div class="os-switcher" role="tablist" aria-label="Choose your operating system">
+            <button class="os-tab active" role="tab" aria-selected="true" data-os="windows"><span>⊞</span> Windows</button>
+            <button class="os-tab" role="tab" aria-selected="false" data-os="mac"><span>◉</span> macOS</button>
+            <button class="os-tab" role="tab" aria-selected="false" data-os="linux"><span>◈</span> Linux</button>
+          </div></div>
+
+          <div class="os-content active" data-os-panel="windows">
+            <div class="os-intro"><div class="os-symbol">⊞</div><div><h3>Windows host</h3><p>Install Docker Desktop and use PowerShell for the commands below. Docker Desktop should be running before you start.</p><a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noreferrer">Windows installation guide ↗</a></div></div>
+            <div class="command-card"><div class="command-head"><span>01 / CHECK DOCKER</span><span class="command-kind">POWERSHELL</span></div><p>Open PowerShell and check that Docker can reach its engine.</p><pre><code>docker version
+docker compose version</code></pre><button class="copy-button" data-copy="docker version\ndocker compose version">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>02 / CREATE THE VAULT</span><span class="command-kind">FIRST INSTALL</span></div><p>Creates persistent storage, downloads the published image, and starts the host control panel.</p><pre><code>docker volume create ghost-vault-data
+docker pull krish00619/ghost-vault:latest
+docker run -d --name ghost-vault --init --restart unless-stopped `
+  -p 127.0.0.1:6061:6061 `
+  -p 6060:6060 `
+  -p 41234:41234/udp `
+  -v ghost-vault-data:/app/data `
+  krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="docker volume create ghost-vault-data\ndocker pull krish00619/ghost-vault:latest\ndocker run -d --name ghost-vault --init --restart unless-stopped `\n  -p 127.0.0.1:6061:6061 `\n  -p 6060:6060 `\n  -p 41234:41234/udp `\n  -v ghost-vault-data:/app/data `\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR WI-FI ADDRESS</span><span class="command-kind">POWERSHELL</span></div><p>Use the IPv4 address under the physical Wi-Fi adapter. If your adapter has a different name, replace <code>Wi-Fi</code> with the exact alias shown by <code>Get-NetAdapter</code>. Ignore Docker, WSL, Hyper-V, and other virtual adapter addresses.</p><pre><code>Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
+Get-NetIPConfiguration -InterfaceAlias "Wi-Fi" |
+  Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway</code></pre><button class="copy-button" data-copy="Get-NetIPConfiguration -InterfaceAlias &quot;Wi-Fi&quot; |\n  Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway">Copy command <span>▢</span></button><div class="example-note"><b>Example:</b> use <code>192.168.1.4</code> if that is the Wi-Fi adapter address. Do not use a <code>172.x.x.x</code> address belonging to WSL or Docker.</div></div>
+          </div>
+
+          <div class="os-content" data-os-panel="mac">
+            <div class="os-intro"><div class="os-symbol">◉</div><div><h3>macOS host</h3><p>Install Docker Desktop for Mac. It works on Intel and Apple Silicon; open Docker Desktop and wait until its engine is running.</p><a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noreferrer">macOS installation guide ↗</a></div></div>
+            <div class="command-card"><div class="command-head"><span>01 / CHECK DOCKER</span><span class="command-kind">TERMINAL</span></div><pre><code>docker version
+docker compose version</code></pre><button class="copy-button" data-copy="docker version\ndocker compose version">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>02 / CREATE THE VAULT</span><span class="command-kind">FIRST INSTALL</span></div><p>Run this in Terminal. The backslashes let the command continue onto the next line.</p><pre><code>docker volume create ghost-vault-data
+docker pull krish00619/ghost-vault:latest
+docker run -d --name ghost-vault --init --restart unless-stopped \
+  -p 127.0.0.1:6061:6061 \
+  -p 6060:6060 \
+  -p 41234:41234/udp \
+  -v ghost-vault-data:/app/data \
+  krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="docker volume create ghost-vault-data\ndocker pull krish00619/ghost-vault:latest\ndocker run -d --name ghost-vault --init --restart unless-stopped \\\n  -p 127.0.0.1:6061:6061 \\\n  -p 6060:6060 \\\n  -p 41234:41234/udp \\\n  -v ghost-vault-data:/app/data \\\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR WI-FI ADDRESS</span><span class="command-kind">TERMINAL</span></div><p>List hardware ports first. Wi-Fi is often <code>en0</code>, but the interface can differ.</p><pre><code>networksetup -listallhardwareports
+ipconfig getifaddr en0</code></pre><button class="copy-button" data-copy="networksetup -listallhardwareports\nipconfig getifaddr en0">Copy commands <span>▢</span></button><div class="example-note">If <code>en0</code> returns nothing, check the Wi-Fi device name in the first command and try its interface (for example <code>en1</code>).</div></div>
+          </div>
+
+          <div class="os-content" data-os-panel="linux">
+            <div class="os-intro"><div class="os-symbol">◈</div><div><h3>Linux host</h3><p>Install Docker Engine and the Compose plugin for your distribution. The commands here assume Docker is installed and the daemon is running.</p><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noreferrer">Linux installation guide ↗</a></div></div>
+            <div class="command-card"><div class="command-head"><span>01 / CHECK DOCKER</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo systemctl enable --now docker
+docker version
+docker compose version</code></pre><button class="copy-button" data-copy="sudo systemctl enable --now docker\ndocker version\ndocker compose version">Copy commands <span>▢</span></button><div class="example-note">If Docker reports a permission error, prefix Docker commands with <code>sudo</code>, or configure a trusted user for Docker access. Membership in the Docker group grants root-equivalent privileges.</div></div>
+            <div class="command-card"><div class="command-head"><span>02 / CREATE THE VAULT</span><span class="command-kind">FIRST INSTALL</span></div><pre><code>sudo docker volume create ghost-vault-data
+sudo docker pull krish00619/ghost-vault:latest
+sudo docker run -d --name ghost-vault --init --restart unless-stopped \
+  -p 127.0.0.1:6061:6061 \
+  -p 6060:6060 \
+  -p 41234:41234/udp \
+  -v ghost-vault-data:/app/data \
+  krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="sudo docker volume create ghost-vault-data\nsudo docker pull krish00619/ghost-vault:latest\nsudo docker run -d --name ghost-vault --init --restart unless-stopped \\\n  -p 127.0.0.1:6061:6061 \\\n  -p 6060:6060 \\\n  -p 41234:41234/udp \\\n  -v ghost-vault-data:/app/data \\\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR LAN ADDRESS</span><span class="command-kind">TERMINAL</span></div><p>Show the route-selected local address, then list interfaces if you need to verify it.</p><pre><code>ip route get 1.1.1.1
+ip -4 -brief addr</code></pre><button class="copy-button" data-copy="ip route get 1.1.1.1\nip -4 -brief addr">Copy commands <span>▢</span></button></div>
+          </div>
+          <div class="example-note"><b>Already have a container named ghost-vault?</b> Do not run the first-install command again as-is. Use the update steps in Chapter 08: pull the image, remove the old container, and recreate it with the same <code>ghost-vault-data</code> volume.</div>
+          <div class="subchapter"><div><span class="subchapter-label">OPTIONAL / DOCKER COMPOSE</span><h3>Prefer Compose?</h3><p>The repository includes a Compose file. Copy the example environment file, set the image name, and start the service.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">COMPOSE</span></div><pre><code>Copy-Item .env.example .env
+notepad .env
+# Set DOCKER_IMAGE=krish00619/ghost-vault:latest
+docker compose up -d</code></pre><button class="copy-button" data-copy="compose-win">Copy commands <span>▢</span></button></div>
+          <div class="command-card"><div class="command-head"><span>macOS / LINUX TERMINAL</span><span class="command-kind">COMPOSE</span></div><pre><code>cp .env.example .env
+# Edit .env and set DOCKER_IMAGE=krish00619/ghost-vault:latest
+${EDITOR:-nano} .env
+docker compose up -d</code></pre><button class="copy-button" data-copy="compose-unix">Copy commands <span>▢</span></button></div>
+          <div class="example-note">Compose creates and reuses the named volume. Use <code>docker compose down</code> to remove the container without deleting the volume. Do not use <code>docker compose down -v</code> unless you intend to erase the vault data.</div>
+          <div class="after-install"><span class="checkmark">✓</span><div><strong>Installation complete?</strong><p>Open <code>http://localhost:6061</code> on the host computer. The control panel should load even while the Vault is turned off.</p></div><a href="#first-run">Continue <span>→</span></a></div>
+        </section>
+
+        <section class="chapter" id="first-run">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 02 <span>— THE FIRST SESSION</span></div><h2>Wake the vault.</h2><p>The control panel is the host's cockpit. It stays available even when the actual Vault service is stopped.</p></div>
+          <div class="timeline">
+            <article class="timeline-entry"><span class="timeline-index">01</span><div><h3>Open the host control panel</h3><p>On the same computer that runs Docker, open:</p><div class="url-chip"><span>LOCAL CONTROL PANEL</span><a href="http://localhost:6061" target="_blank" rel="noreferrer">http://localhost:6061 ↗</a></div></div></article>
+            <article class="timeline-entry"><span class="timeline-index">02</span><div><h3>Choose “Turn on Vault”</h3><p>The controller starts the Vault process. A new tab opens with the host dashboard. Wait until the status says that the Vault is running.</p></div></article>
+            <article class="timeline-entry"><span class="timeline-index">03</span><div><h3>Keep the access code private</h3><p>The control panel displays an eight-digit code for this session. The QR code can include it so a trusted phone can join without typing it manually.</p><div class="mini-warning">Treat this code like a password. Share it only with people you trust.</div></div></article>
+          </div>
+        </section>
+
+        <section class="chapter" id="connect">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 03 <span>— BRING THE HOUSEHOLD IN</span></div><h2>Connect another device.</h2><p>Family devices do not install Docker, Node.js, or the Ghost Vault app. They open a browser link on the same private network.</p></div>
+          <div class="connect-steps">
+            <div class="connect-step"><span>01</span><div><strong>Find the host's LAN IP</strong><p>Use the Wi-Fi/Ethernet IPv4 from the host operating system. Choose the physical network adapter, not a Docker or WSL virtual adapter.</p></div></div>
+            <div class="connect-step"><span>02</span><div><strong>Open the Vault on port 6060</strong><p>On the phone or other computer, enter the host's IP in its browser:</p><div class="url-example">http://<b>HOST-LAN-IP</b>:6060</div><p>Example only: <code>http://192.168.1.4:6060</code>.</p></div></div>
+            <div class="connect-step"><span>03</span><div><strong>Scan the QR or enter the access code</strong><p>Use the QR code from the host control panel when available. Otherwise open the address manually and enter the eight-digit session code.</p></div></div>
+          </div>
+          <div class="example-note"><b>Browser traffic uses TCP 6060.</b> UDP 41234 is used for optional Ghost Vault host/peer discovery; a phone opening the dashboard does not depend on UDP discovery.</div>
+          <div class="journal-callout soft"><span class="callout-mark">↗</span><div><strong>One network, two different ports</strong><p><code>localhost:6061</code> is for the host's control panel. <code>HOST-LAN-IP:6060</code> is for family devices. Never send the 6061 address to a phone.</p></div></div>
+        </section>
+
+        <section class="chapter" id="firewall">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 04 <span>— WHEN THE DOOR IS CLOSED</span></div><h2>Allow the LAN connection.</h2><p>Publishing port 6060 in Docker makes it available on the host's network interfaces. The operating system firewall can still block incoming connections. Choose the host OS and follow its instructions.</p></div>
+          <div class="firewall-intro"><div class="firewall-emblem">⌑</div><div><strong>Only open what Ghost Vault needs.</strong><p>Allow inbound TCP port <code>6060</code> from your trusted local network. Keep TCP <code>6061</code> bound to <code>127.0.0.1</code>.</p></div></div>
+          <div class="os-content active" data-os-panel="windows">
+            <div class="command-card"><div class="command-head"><span>WINDOWS / CHECK THE NETWORK PROFILE</span><span class="command-kind">ADMIN NOT REQUIRED</span></div><pre><code>Get-NetConnectionProfile</code></pre><button class="copy-button" data-copy="Get-NetConnectionProfile">Copy command <span>▢</span></button><p class="subtle-note">Use the Private profile only for a network you trust, such as your home Wi-Fi. Do not change a public café or airport network to Private.</p><div class="example-note"><b>Only if this is your trusted home network and it is currently Public:</b><pre><code>Set-NetConnectionProfile -InterfaceAlias "Wi-Fi" -NetworkCategory Private</code></pre><button class="copy-button" data-copy="Set-NetConnectionProfile -InterfaceAlias &quot;Wi-Fi&quot; -NetworkCategory Private">Copy command <span>▢</span></button></div></div>
+            <div class="command-card"><div class="command-head"><span>WINDOWS / ALLOW DOCKER DESKTOP</span><span class="command-kind">POWERSHELL · RUN AS ADMINISTRATOR</span></div><p>This creates a private-network rule for Docker Desktop's backend, scoped to the local subnet and TCP 6060.</p><pre><code>$backend = (Get-CimInstance Win32_Process `
+  -Filter "Name='com.docker.backend.exe'" |
+  Select-Object -First 1 -ExpandProperty ExecutablePath)
+
+if (-not $backend) {
+  throw "Docker Desktop backend was not found. Start Docker Desktop first."
+}
+
+New-NetFirewallRule `
+  -DisplayName "Ghost Vault Docker LAN 6060" `
+  -Direction Inbound `
+  -Action Allow `
+  -Program $backend `
+  -Protocol TCP `
+  -LocalPort 6060 `
+  -RemoteAddress LocalSubnet `
+  -Profile Private</code></pre><button class="copy-button" data-copy="$backend = (Get-CimInstance Win32_Process `\n  -Filter &quot;Name='com.docker.backend.exe'&quot; |\n  Select-Object -First 1 -ExpandProperty ExecutablePath)\n\nif (-not $backend) {\n  throw &quot;Docker Desktop backend was not found. Start Docker Desktop first.&quot;\n}\n\nNew-NetFirewallRule `\n  -DisplayName &quot;Ghost Vault Docker LAN 6060&quot; `\n  -Direction Inbound `\n  -Action Allow `\n  -Program $backend `\n  -Protocol TCP `\n  -LocalPort 6060 `\n  -RemoteAddress LocalSubnet `\n  -Profile Private">Copy firewall rule <span>▢</span></button></div>
+            <div class="command-card compact-command"><div class="command-head"><span>WINDOWS / REMOVE THE RULE LATER</span><span class="command-kind">POWERSHELL · ADMIN</span></div><pre><code>Remove-NetFirewallRule -DisplayName "Ghost Vault Docker LAN 6060"</code></pre><button class="copy-button" data-copy="Remove-NetFirewallRule -DisplayName &quot;Ghost Vault Docker LAN 6060&quot;">Copy command <span>▢</span></button></div>
+          </div>
+          <div class="os-content" data-os-panel="mac">
+            <div class="command-card"><div class="command-head"><span>macOS / FIND THE DOCKER BACKEND</span><span class="command-kind">TERMINAL</span></div><pre><code>BACKEND="/Applications/Docker.app/Contents/MacOS/com.docker.backend"
+test -x "$BACKEND" && echo "Docker backend found"</code></pre><button class="copy-button" data-copy="BACKEND=&quot;/Applications/Docker.app/Contents/MacOS/com.docker.backend&quot;\ntest -x &quot;$BACKEND&quot; && echo &quot;Docker backend found&quot;">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>macOS / ALLOW INCOMING CONNECTIONS</span><span class="command-kind">TERMINAL · ADMIN PASSWORD</span></div><p>When macOS Firewall is enabled, add and unblock Docker Desktop's backend application. This is an application firewall permission, not a port-only rule.</p><pre><code>BACKEND="/Applications/Docker.app/Contents/MacOS/com.docker.backend"
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add "$BACKEND"
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp "$BACKEND"</code></pre><button class="copy-button" data-copy="BACKEND=&quot;/Applications/Docker.app/Contents/MacOS/com.docker.backend&quot;\nsudo /usr/libexec/ApplicationFirewall/socketfilterfw --add &quot;$BACKEND&quot;\nsudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp &quot;$BACKEND&quot;">Copy commands <span>▢</span></button><div class="example-note">You can also use System Settings → Network → Firewall → Options and allow Docker Desktop. Do not turn the firewall off entirely.</div></div>
+            <div class="command-card compact-command"><div class="command-head"><span>macOS / CHECK FIREWALL STATUS</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
+sudo /usr/libexec/ApplicationFirewall/socketfilterfw --listapps</code></pre><button class="copy-button" data-copy="sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate\nsudo /usr/libexec/ApplicationFirewall/socketfilterfw --listapps">Copy commands <span>▢</span></button></div>
+          </div>
+          <div class="os-content" data-os-panel="linux">
+            <div class="command-card"><div class="command-head"><span>LINUX / CHECK DOCKER AND FIREWALL</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo systemctl status docker
+sudo ufw status verbose
+sudo iptables -S DOCKER-USER</code></pre><button class="copy-button" data-copy="sudo systemctl status docker\nsudo ufw status verbose\nsudo iptables -S DOCKER-USER">Copy commands <span>▢</span></button><div class="example-note"><b>Important:</b> Docker-published traffic can be diverted before UFW's normal INPUT rules. Do not assume <code>sudo ufw allow 6060/tcp</code> will control the published container port.</div></div>
+            <div class="command-card"><div class="command-head"><span>LINUX / OPTIONAL SUBNET FILTER</span><span class="command-kind">ADVANCED · IPTABLES BACKEND</span></div><p>Only use this when <code>DOCKER-USER</code> exists and Docker uses its iptables firewall backend. Replace <code>192.168.1.0/24</code> with your actual trusted LAN subnet. This allows that subnet and drops other forwarded connections to container port 6060.</p><pre><code>LAN_CIDR="192.168.1.0/24"
+sudo iptables -I DOCKER-USER 1 \
+  -p tcp --dport 6060 -s "$LAN_CIDR" -j ACCEPT
+sudo iptables -I DOCKER-USER 2 \
+  -p tcp --dport 6060 -j DROP
+sudo iptables -S DOCKER-USER</code></pre><button class="copy-button" data-copy="LAN_CIDR=&quot;192.168.1.0/24&quot;\nsudo iptables -I DOCKER-USER 1 \\\n  -p tcp --dport 6060 -s &quot;$LAN_CIDR&quot; -j ACCEPT\nsudo iptables -I DOCKER-USER 2 \\\n  -p tcp --dport 6060 -j DROP\nsudo iptables -S DOCKER-USER">Copy commands <span>▢</span></button><div class="warning-note">Do not run these rules blindly. The rule is not persistent across every distribution/reboot, and the subnet must match your LAN. If the chain is absent or Docker uses its nftables backend, use the firewall integration for that backend instead.</div></div>
+            <div class="command-card compact-command"><div class="command-head"><span>LINUX / FIREWALLD STATUS</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --zone=docker --list-all</code></pre><button class="copy-button" data-copy="sudo firewall-cmd --get-active-zones\nsudo firewall-cmd --zone=docker --list-all">Copy commands <span>▢</span></button><p class="subtle-note">Docker can create a dedicated <code>docker</code> zone and forwarding policy when firewalld is enabled. Inspect the active zone before changing rules.</p></div>
+          </div>
+          <div class="footnote-source">Why this differs by OS: Docker Desktop forwards published traffic through its backend process on Windows and macOS. Native Docker Engine on Linux installs packet-filter rules itself. Read the official <a href="https://docs.docker.com/desktop/features/networking/" target="_blank" rel="noreferrer">Docker Desktop networking guide ↗</a> and <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noreferrer">Linux firewall guide ↗</a>.</div>
+        </section>
+
+        <section class="chapter" id="lan-helper">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>When Ghost Vault runs in Docker, the container sees its own virtual network—not the host computer's Wi-Fi adapter. The optional host helper finds the host's private IPv4 address and registers it with the control panel over localhost.</p></div>
+          <div class="helper-card"><div class="helper-header"><span class="helper-chip">OPTIONAL / DOCKER HOST</span><span class="helper-lang">GO · WINDOWS · macOS · LINUX</span></div><h3>Build the helper from the feature branch</h3><p>Prebuilt binaries will be linked from GitHub Releases when a release containing the helper is published. Until then, build it from the feature branch with Go 1.23 or newer.</p>
+            <div class="os-content active" data-os-panel="windows">
+              <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
+cd ghost-vault\lan-agent
+go version
+go test ./...
+go build -o ghost-vault-lan.exe .
+.\ghost-vault-lan.exe</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault\lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan.exe .\n.\ghost-vault-lan.exe">Copy commands <span>▢</span></button></div>
+            </div>
+            <div class="os-content" data-os-panel="mac">
+              <div class="command-card dark-command"><div class="command-head"><span>macOS TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
+cd ghost-vault/lan-agent
+go version
+go test ./...
+go build -o ghost-vault-lan .
+./ghost-vault-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault/lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan .\n./ghost-vault-lan">Copy commands <span>▢</span></button></div>
+            </div>
+            <div class="os-content" data-os-panel="linux">
+              <div class="command-card dark-command"><div class="command-head"><span>LINUX TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
+cd ghost-vault/lan-agent
+go version
+go test ./...
+go build -o ghost-vault-lan .
+./ghost-vault-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault/lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan .\n./ghost-vault-lan">Copy commands <span>▢</span></button></div>
+            </div>
+            <div class="helper-details"><div><span class="detail-symbol">↻</span><div><strong>Checks every 30 seconds</strong><p>Tracks your host address when Wi-Fi/Ethernet changes.</p></div></div><div><span class="detail-symbol">⌁</span><div><strong>Uses localhost only</strong><p>Posts to the host control panel at 127.0.0.1:6061.</p></div></div><div><span class="detail-symbol">⊘</span><div><strong>No firewall changes</strong><p>It does not proxy files or open a new listening port.</p></div></div></div>
+            <div class="helper-flags"><code>--once</code><span>Register the address once, then exit.</span><code>--interval 60s</code><span>Check the host address every 60 seconds.</span></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="daily-use">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 06 <span>— THE EVERYDAY ROUTINE</span></div><h2>Small commands. Simple habits.</h2><p>Once the container exists, you usually do not need to run the long installation command again.</p></div>
+          <div class="routine-grid">
+            <article class="routine-card"><span class="routine-symbol">▶</span><h3>Start the host container</h3><pre><code>docker start ghost-vault</code></pre><button class="copy-button" data-copy="docker start ghost-vault">Copy <span>▢</span></button><p>Starts the control panel. The Vault itself starts when you press Turn on Vault.</p></article>
+            <article class="routine-card"><span class="routine-symbol">■</span><h3>Stop the whole container</h3><pre><code>docker stop ghost-vault</code></pre><button class="copy-button" data-copy="docker stop ghost-vault">Copy <span>▢</span></button><p>Stops both the host controller and the Vault. Your named volume remains untouched.</p></article>
+            <article class="routine-card"><span class="routine-symbol">≋</span><h3>Watch the logs</h3><pre><code>docker logs -f ghost-vault</code></pre><button class="copy-button" data-copy="docker logs -f ghost-vault">Copy <span>▢</span></button><p>Use Ctrl+C to stop following the logs; this does not stop the container.</p></article>
+            <article class="routine-card"><span class="routine-symbol">⌗</span><h3>Check published ports</h3><pre><code>docker port ghost-vault</code></pre><button class="copy-button" data-copy="docker port ghost-vault">Copy <span>▢</span></button><p>Look for 6060 on 0.0.0.0 and 6061 on 127.0.0.1.</p></article>
+          </div>
+        </section>
+
+        <section class="chapter" id="keep-safe">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 07 <span>— THE IMPORTANT PART</span></div><h2>Your data is not your image.</h2><p>Docker keeps the application image, the running container, and the persistent volume separate. That separation is what lets you update the app without losing family files.</p></div>
+          <div class="storage-diagram">
+            <div class="storage-item image"><span class="storage-icon">▧</span><div><strong>Image</strong><p>Application code and dependencies</p><small>Can be replaced during an update</small></div></div>
+            <div class="storage-item container"><span class="storage-icon">▣</span><div><strong>Container</strong><p>The running Ghost Vault process</p><small>Can be removed and recreated</small></div></div>
+            <div class="storage-item volume"><span class="storage-icon">▤</span><div><strong>Named volume</strong><p><code>ghost-vault-data</code> mounted at <code>/app/data</code></p><small>Holds database, CAS files, settings and session key</small></div></div>
+          </div>
+          <div class="journal-callout danger"><span class="callout-mark">!</span><div><strong>Never delete your volume by accident.</strong><p><code>docker rm -f ghost-vault</code> removes the container. <code>docker volume rm ghost-vault-data</code> deletes the stored vault data. They are not the same operation.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>INSPECT THE PERSISTENT VOLUME</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>docker volume inspect ghost-vault-data</code></pre><button class="copy-button" data-copy="docker volume inspect ghost-vault-data">Copy command <span>▢</span></button></div>
+          <p class="subtle-note">Back up the entire Docker volume, not only <code>vault.db</code>. The content-addressed file store and signing material are part of the vault.</p>
+        </section>
+
+        <section class="chapter" id="update">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 08 <span>— UPDATES &amp; PUBLISHING</span></div><h2>Refresh the app. Keep the files.</h2><p>Pull a new image, remove the old container, and recreate it with the same named volume. This is an application update—not a vault reset.</p></div>
+          <div class="command-card"><div class="command-head"><span>UPDATE AN EXISTING INSTALLATION</span><span class="command-kind">ALL SYSTEMS · SHELL</span></div><pre><code>docker pull krish00619/ghost-vault:latest
+docker rm -f ghost-vault
+docker run -d --name ghost-vault --init --restart unless-stopped -p 127.0.0.1:6061:6061 -p 6060:6060 -p 41234:41234/udp -v ghost-vault-data:/app/data krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="update">Copy update commands <span>▢</span></button><div class="warning-note">This command uses the existing <code>ghost-vault-data</code> volume. Do not add <code>docker volume rm</code> or <code>docker compose down -v</code>.</div></div>
+          <div class="subchapter"><div><span class="subchapter-label">FOR THE PROJECT MAINTAINER</span><h3>Build and push from the project folder.</h3><p>Run from the folder containing the Dockerfile. Use a new version tag when you publish a meaningful update.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>DOCKER HUB / MULTI-ARCH BUILD</span><span class="command-kind">PROJECT ROOT</span></div><pre><code>docker login -u krish00619
+docker buildx create --name ghost-vault-builder --driver docker-container --use
+docker buildx inspect --bootstrap
+docker buildx build --platform linux/amd64,linux/arm64 -t krish00619/ghost-vault:latest -t krish00619/ghost-vault:0.1.3 --push .</code></pre><button class="copy-button" data-copy="publish">Copy build &amp; push <span>▢</span></button><div class="example-note">Create the named builder once. If it already exists, use <code>docker buildx use ghost-vault-builder</code> instead of creating it again. Change <code>0.1.3</code> to the release version you intend to publish.</div></div>
+          <div class="link-row"><a href="https://hub.docker.com/r/krish00619/ghost-vault/tags" target="_blank" rel="noreferrer">View published image tags ↗</a><a href="https://github.com/Krish-006-19/ghost-vault/releases" target="_blank" rel="noreferrer">View GitHub releases ↗</a></div>
+        </section>
+
+        <section class="chapter" id="native">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 09 <span>— WITHOUT DOCKER</span></div><h2>Run the host directly.</h2><p>For development or a native host install, use Node.js. The minimum versions documented by the repository are Node.js 22.18+ and npm 10+.</p></div>
+          <div class="command-card"><div class="command-head"><span>INSTALL &amp; START THE CONTROL PANEL</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>npm ci
+npm run verify:sqlite
+npm run build
+npm start</code></pre><button class="copy-button" data-copy="npm ci\nnpm run verify:sqlite\nnpm run build\nnpm start">Copy setup commands <span>▢</span></button><div class="example-note">Open <code>http://localhost:6061</code>. Click Turn on Vault. For phone access, permit inbound TCP 6060 and use the host LAN IPv4 address.</div></div>
+          <div class="two-command-grid"><div class="small-command"><span>DEVELOPMENT MODE</span><pre><code>npm install
+npm run dev</code></pre><button class="copy-button" data-copy="npm install\nnpm run dev">Copy <span>▢</span></button></div><div class="small-command"><span>RUN VAULT DIRECTLY</span><pre><code>npm run start:vault</code></pre><button class="copy-button" data-copy="npm run start:vault">Copy <span>▢</span></button></div></div>
+        </section>
+
+        <section class="chapter" id="troubleshoot">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 10 <span>— WHEN SOMETHING FEELS OFF</span></div><h2>Read the symptoms.</h2><p>Use these checks in order. Do not rebuild the image until you know which layer is failing.</p></div>
+          <div class="command-card"><div class="command-head"><span>TEST FROM THE HOST COMPUTER</span><span class="command-kind">CHOOSE YOUR TERMINAL</span></div>
+            <div class="os-content active" data-os-panel="windows"><pre><code>Test-NetConnection 127.0.0.1 -Port 6060
+Test-NetConnection 192.168.1.4 -Port 6060</code></pre><button class="copy-button" data-copy="Test-NetConnection 127.0.0.1 -Port 6060\nTest-NetConnection 192.168.1.4 -Port 6060">Copy commands <span>▢</span></button></div>
+            <div class="os-content" data-os-panel="mac"><pre><code>nc -vz 127.0.0.1 6060
+nc -vz YOUR-MAC-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-MAC-LAN-IP 6060">Copy commands <span>▢</span></button></div>
+            <div class="os-content" data-os-panel="linux"><pre><code>nc -vz 127.0.0.1 6060
+nc -vz YOUR-LINUX-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-LINUX-LAN-IP 6060">Copy commands <span>▢</span></button></div>
+            <div class="example-note">A successful host-side test confirms the local published port. Then open <code>http://HOST-LAN-IP:6060</code> on a second device. A host-side test alone does not prove that the firewall/router permits a second device.</div>
+          </div>
+          <div class="diagnostic-table">
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot green"></span><strong>Host opens localhost:6060; phone cannot connect</strong></div><div class="diagnosis"><p>Check the LAN IP, host firewall, same Wi-Fi, and router client isolation. Test the exact host address from the phone.</p><code>http://HOST-LAN-IP:6060</code></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>QR opens a 172.x address or times out</strong></div><div class="diagnosis"><p>You may have selected a Docker/WSL virtual adapter. Use the Wi-Fi/Ethernet address on the host, commonly a private 192.168.x.x or 10.x.x.x address.</p></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot red"></span><strong>Host localhost:6060 does not open</strong></div><div class="diagnosis"><p>Confirm that you clicked Turn on Vault, the container is running, and the Vault process is ready.</p><code>docker ps</code><code>docker logs --tail 100 ghost-vault</code></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>docker port does not show 0.0.0.0:6060</strong></div><div class="diagnosis"><p>The container may have been created with a loopback-only mapping. Recreate it using <code>-p 6060:6060</code>. Keep 6061 loopback-only.</p></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot red"></span><strong>Phone can reach the host, then disconnects</strong></div><div class="diagnosis"><p>Check that the host stays awake, Wi-Fi stays connected, the Vault stays on, and the host IP did not change.</p></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>Works on home Wi-Fi, not guest Wi-Fi</strong></div><div class="diagnosis"><p>Guest networks often block device-to-device traffic. Use the same trusted private LAN or disable client isolation on a network you administer.</p></div></div>
+          </div>
+          <div class="command-card"><div class="command-head"><span>THE FOUR COMMANDS THAT TELL YOU MOST</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>docker ps --filter name=ghost-vault
+docker port ghost-vault
+docker logs --tail 100 ghost-vault
+docker volume inspect ghost-vault-data</code></pre><button class="copy-button" data-copy="docker ps --filter name=ghost-vault\ndocker port ghost-vault\ndocker logs --tail 100 ghost-vault\ndocker volume inspect ghost-vault-data">Copy diagnostics <span>▢</span></button></div>
+        </section>
+
+        <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Ghost Vault Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
+        <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Ghost Vault repository README, package scripts and Docker configuration.</span><span>LAST PREPARED · NOV 2026</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
