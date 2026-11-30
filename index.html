@@ -34,7 +34,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong>Local-first by design</strong><p>Your vault lives on the host computer. Family devices use a browser on the same trusted network.</p></div></div>
-        <a class="side-external" href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">GitHub repository <span>↗</span></a>
+        <a class="side-external" href="https://github.com/Krish-006-19/vaulter" target="_blank" rel="noreferrer">GitHub repository <span>↗</span></a>
         <a class="side-external" href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub image <span>↗</span></a>
       </div>
     </aside>
@@ -45,7 +45,7 @@
         <div class="breadcrumb"><span>DOCUMENTATION</span><span class="crumb-slash">/</span><span>HOST &amp; HOUSEHOLD</span></div>
         <div class="top-actions">
           <label class="search-box" for="doc-search"><span>⌕</span><input id="doc-search" type="search" placeholder="Search the journal" autocomplete="off"><kbd>⌘ K</kbd></label>
-          <a class="github-link" href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer" aria-label="Open GitHub repository">↗</a>
+          <a class="github-link" href="https://github.com/Krish-006-19/vaulter" target="_blank" rel="noreferrer" aria-label="Open GitHub repository">↗</a>
         </div>
       </header>
 
@@ -59,7 +59,7 @@
               <a class="primary-button" href="#install">Begin the setup <span>↘</span></a>
               <a class="text-button" href="#connect">I already installed it <span>→</span></a>
             </div>
-            <div class="hero-meta"><span><i class="meta-dot"></i> LOCAL NETWORK</span><span>ABOUT 12 MINUTES</span><span>NO BACKEND REQUIRED</span></div>
+            <div class="hero-meta"><span><i class="meta-dot"></i> LOCAL NETWORK</span><span>ABOUT 12 MINUTES</span><span>NO CLOUD STORAGE</span></div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
@@ -110,9 +110,7 @@ docker run -d --name ghost-vault --init --restart unless-stopped `
   -p 41234:41234/udp `
   -v ghost-vault-data:/app/data `
   krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="docker volume create ghost-vault-data\ndocker pull krish00619/ghost-vault:latest\ndocker run -d --name ghost-vault --init --restart unless-stopped `\n  -p 127.0.0.1:6061:6061 `\n  -p 6060:6060 `\n  -p 41234:41234/udp `\n  -v ghost-vault-data:/app/data `\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
-            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR WI-FI ADDRESS</span><span class="command-kind">POWERSHELL</span></div><p>Use the IPv4 address under the physical Wi-Fi adapter. If your adapter has a different name, replace <code>Wi-Fi</code> with the exact alias shown by <code>Get-NetAdapter</code>. Ignore Docker, WSL, Hyper-V, and other virtual adapter addresses.</p><pre><code>Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
-Get-NetIPConfiguration -InterfaceAlias "Wi-Fi" |
-  Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway</code></pre><button class="copy-button" data-copy="Get-NetIPConfiguration -InterfaceAlias &quot;Wi-Fi&quot; |\n  Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway">Copy command <span>▢</span></button><div class="example-note"><b>Example:</b> use <code>192.168.1.4</code> if that is the Wi-Fi adapter address. Do not use a <code>172.x.x.x</code> address belonging to WSL or Docker.</div></div>
+            <div class="command-card"><div class="command-head"><span>03 / AUTOMATIC HOST ADDRESS</span><span class="command-kind">NO MANUAL LOOKUP</span></div><p>For Docker deployments, run the Vaulter LAN helper on this host. It detects the active private IPv4 address on the physical Wi-Fi/Ethernet interface and sends it to the host control panel. You do not need to find or type the address yourself.</p><div class="example-note">Follow Chapter 05 to build and run the helper. In a native (non-Docker) installation, Vaulter detects the host network address directly; the helper is not needed.</div></div>
           </div>
 
           <div class="os-content" data-os-panel="mac">
@@ -127,8 +125,7 @@ docker run -d --name ghost-vault --init --restart unless-stopped \
   -p 41234:41234/udp \
   -v ghost-vault-data:/app/data \
   krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="docker volume create ghost-vault-data\ndocker pull krish00619/ghost-vault:latest\ndocker run -d --name ghost-vault --init --restart unless-stopped \\\n  -p 127.0.0.1:6061:6061 \\\n  -p 6060:6060 \\\n  -p 41234:41234/udp \\\n  -v ghost-vault-data:/app/data \\\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
-            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR WI-FI ADDRESS</span><span class="command-kind">TERMINAL</span></div><p>List hardware ports first. Wi-Fi is often <code>en0</code>, but the interface can differ.</p><pre><code>networksetup -listallhardwareports
-ipconfig getifaddr en0</code></pre><button class="copy-button" data-copy="networksetup -listallhardwareports\nipconfig getifaddr en0">Copy commands <span>▢</span></button><div class="example-note">If <code>en0</code> returns nothing, check the Wi-Fi device name in the first command and try its interface (for example <code>en1</code>).</div></div>
+            <div class="command-card"><div class="command-head"><span>03 / AUTOMATIC HOST ADDRESS</span><span class="command-kind">NO MANUAL LOOKUP</span></div><p>For Docker deployments, run the Vaulter LAN helper on this host. It detects the active private IPv4 address on the physical Wi-Fi/Ethernet interface and sends it to the host control panel. You do not need to find or type the address yourself.</p><div class="example-note">Follow Chapter 05 to build and run the helper. In a native (non-Docker) installation, Vaulter detects the host network address directly; the helper is not needed.</div></div>
           </div>
 
           <div class="os-content" data-os-panel="linux">
@@ -144,8 +141,7 @@ sudo docker run -d --name ghost-vault --init --restart unless-stopped \
   -p 41234:41234/udp \
   -v ghost-vault-data:/app/data \
   krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="sudo docker volume create ghost-vault-data\nsudo docker pull krish00619/ghost-vault:latest\nsudo docker run -d --name ghost-vault --init --restart unless-stopped \\\n  -p 127.0.0.1:6061:6061 \\\n  -p 6060:6060 \\\n  -p 41234:41234/udp \\\n  -v ghost-vault-data:/app/data \\\n  krish00619/ghost-vault:latest">Copy commands <span>▢</span></button></div>
-            <div class="command-card"><div class="command-head"><span>03 / FIND YOUR LAN ADDRESS</span><span class="command-kind">TERMINAL</span></div><p>Show the route-selected local address, then list interfaces if you need to verify it.</p><pre><code>ip route get 1.1.1.1
-ip -4 -brief addr</code></pre><button class="copy-button" data-copy="ip route get 1.1.1.1\nip -4 -brief addr">Copy commands <span>▢</span></button></div>
+            <div class="command-card"><div class="command-head"><span>03 / AUTOMATIC HOST ADDRESS</span><span class="command-kind">NO MANUAL LOOKUP</span></div><p>For Docker deployments, run the Vaulter LAN helper on this host. It detects the active private IPv4 address on the physical Wi-Fi/Ethernet interface and sends it to the host control panel. You do not need to find or type the address yourself.</p><div class="example-note">Follow Chapter 05 to build and run the helper. In a native (non-Docker) installation, Vaulter detects the host network address directly; the helper is not needed.</div></div>
           </div>
           <div class="example-note"><b>Already have a container named ghost-vault?</b> Do not run the first-install command again as-is. Use the update steps in Chapter 08: pull the image, remove the old container, and recreate it with the same <code>ghost-vault-data</code> volume.</div>
           <div class="subchapter"><div><span class="subchapter-label">OPTIONAL / DOCKER COMPOSE</span><h3>Prefer Compose?</h3><p>The repository includes a Compose file. Copy the example environment file, set the image name, and start the service.</p></div></div>
@@ -171,14 +167,15 @@ docker compose up -d</code></pre><button class="copy-button" data-copy="compose-
         </section>
 
         <section class="chapter" id="connect">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 03 <span>— BRING THE HOUSEHOLD IN</span></div><h2>Connect another device.</h2><p>Family devices do not install Docker, Node.js, or the Vaulter app. They open a browser link on the same private network.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 03 <span>— BRING THE HOUSEHOLD IN</span></div><h2>Connect another device.</h2><p>Family devices do not install Docker, Node.js, or the Vaulter app. They open a browser link on the same trusted local network.</p></div>
           <div class="connect-steps">
-            <div class="connect-step"><span>01</span><div><strong>Find the host's LAN IP</strong><p>Use the Wi-Fi/Ethernet IPv4 from the host operating system. Choose the physical network adapter, not a Docker or WSL virtual adapter.</p></div></div>
-            <div class="connect-step"><span>02</span><div><strong>Open the Vault on port 6060</strong><p>On the phone or other computer, enter the host's IP in its browser:</p><div class="url-example">http://<b>HOST-LAN-IP</b>:6060</div><p>Example only: <code>http://192.168.1.4:6060</code>.</p></div></div>
-            <div class="connect-step"><span>03</span><div><strong>Scan the QR or enter the access code</strong><p>Use the QR code from the host control panel when available. Otherwise open the address manually and enter the eight-digit session code.</p></div></div>
+            <div class="connect-step"><span>01</span><div><strong>Keep the host LAN helper running</strong><p>For Docker installations, start the Go LAN helper on the computer that runs Docker. It detects the host's current private IPv4 address and registers it with the local control panel. Leave it running while you use Vaulter.</p></div></div>
+            <div class="connect-step"><span>02</span><div><strong>Read the detected host address</strong><p>Open <code>http://localhost:6061</code> on the host. The control panel displays the detected LAN address in a read-only field; the Vault port is fixed at <code>6060</code>. The address clears when no usable host LAN interface is available.</p><div class="url-example">http://<b>HOST-LAN-IP</b>:6060</div></div></div>
+            <div class="connect-step"><span>03</span><div><strong>Scan the host-generated QR code</strong><p>The QR code is generated from the host address registered with the control panel and the current session access code. It cannot be pointed at a different, manually entered address.</p></div></div>
+            <div class="connect-step"><span>04</span><div><strong>Use the displayed address as a fallback</strong><p>If the camera cannot scan the QR code, open <code>http://HOST-LAN-IP:6060</code> on the phone and enter the current session code when prompted. Replace the placeholder with the exact address shown by the host control panel.</p></div></div>
           </div>
-          <div class="example-note"><b>Browser traffic uses TCP 6060.</b> UDP 41234 is used for optional Vaulter host/peer discovery; a phone opening the dashboard does not depend on UDP discovery.</div>
-          <div class="journal-callout soft"><span class="callout-mark">↗</span><div><strong>One network, two different ports</strong><p><code>localhost:6061</code> is for the host's control panel. <code>HOST-LAN-IP:6060</code> is for family devices. Never send the 6061 address to a phone.</p></div></div>
+          <div class="example-note"><b>Port reference:</b> TCP <code>6060</code> serves the Vault dashboard to LAN clients. TCP <code>6061</code> is the host-only control panel and must remain bound to <code>127.0.0.1</code>. UDP <code>41234</code> is used for optional peer discovery; opening the dashboard does not depend on it.</div>
+          <div class="journal-callout danger"><span class="callout-mark">!</span><div><strong>LAN-only does not mean encrypted transport.</strong><p>LAN browser traffic uses HTTP/WebSocket and is not protected by TLS; stored files are not application-encrypted at rest. Keep Vaulter on a trusted private network, use the host's OS/disk encryption and backups, and never expose ports <code>6060</code> or <code>6061</code> to the public internet.</p></div></div>
         </section>
 
         <section class="chapter" id="firewall">
@@ -231,34 +228,35 @@ sudo firewall-cmd --zone=docker --list-all</code></pre><button class="copy-butto
         </section>
 
         <section class="chapter" id="lan-helper">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>When Vaulter runs in Docker, the container sees its own virtual network—not the host computer's Wi-Fi adapter. The optional host helper finds the host's private IPv4 address and registers it with the control panel over localhost.</p></div>
-          <div class="helper-card"><div class="helper-header"><span class="helper-chip">OPTIONAL / DOCKER HOST</span><span class="helper-lang">GO · WINDOWS · macOS · LINUX</span></div><h3>Build the helper from the feature branch</h3><p>Prebuilt binaries will be linked from GitHub Releases when a release containing the helper is published. Until then, build it from the feature branch with Go 1.23 or newer.</p>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>In Docker, the container cannot inspect the host computer's physical Wi-Fi/Ethernet interfaces. The host-side helper discovers the host's private IPv4 address and registers it with the control panel through localhost. This is what enables automatic LAN address display and host-generated QR codes in Docker deployments.</p></div>
+          <div class="helper-card"><div class="helper-header"><span class="helper-chip">REQUIRED FOR DOCKER AUTO-DETECTION</span><span class="helper-lang">GO · WINDOWS · macOS · LINUX</span></div><h3>Build the helper from the main branch</h3><p>There are no published helper binaries in the Vaulter GitHub Releases page at this time. Build the small helper from the current <code>main</code> branch with Go 1.23 or newer. Keep its terminal process running while you use the Docker-hosted Vault.</p>
             <div class="os-content active" data-os-panel="windows">
-              <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
-cd ghost-vault\lan-agent
+              <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
+cd vaulter\lan-agent
 go version
 go test ./...
-go build -o ghost-vault-lan.exe .
-.\ghost-vault-lan.exe</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault\lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan.exe .\n.\ghost-vault-lan.exe">Copy commands <span>▢</span></button></div>
+go build -o vaulter-lan.exe .
+.\vaulter-lan.exe</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter\\lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan.exe .\n.\\vaulter-lan.exe">Copy commands <span>▢</span></button></div>
             </div>
             <div class="os-content" data-os-panel="mac">
-              <div class="command-card dark-command"><div class="command-head"><span>macOS TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
-cd ghost-vault/lan-agent
+              <div class="command-card dark-command"><div class="command-head"><span>macOS TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
+cd vaulter/lan-agent
 go version
 go test ./...
-go build -o ghost-vault-lan .
-./ghost-vault-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault/lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan .\n./ghost-vault-lan">Copy commands <span>▢</span></button></div>
+go build -o vaulter-lan .
+./vaulter-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter/lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan .\n./vaulter-lan">Copy commands <span>▢</span></button></div>
             </div>
             <div class="os-content" data-os-panel="linux">
-              <div class="command-card dark-command"><div class="command-head"><span>LINUX TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git
-cd ghost-vault/lan-agent
+              <div class="command-card dark-command"><div class="command-head"><span>LINUX TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
+cd vaulter/lan-agent
 go version
 go test ./...
-go build -o ghost-vault-lan .
-./ghost-vault-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 --branch feature/lan-connectivity https://github.com/Krish-006-19/ghost-vault.git\ncd ghost-vault/lan-agent\ngo version\ngo test ./...\ngo build -o ghost-vault-lan .\n./ghost-vault-lan">Copy commands <span>▢</span></button></div>
+go build -o vaulter-lan .
+./vaulter-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter/lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan .\n./vaulter-lan">Copy commands <span>▢</span></button></div>
             </div>
-            <div class="helper-details"><div><span class="detail-symbol">↻</span><div><strong>Checks every 30 seconds</strong><p>Tracks your host address when Wi-Fi/Ethernet changes.</p></div></div><div><span class="detail-symbol">⌁</span><div><strong>Uses localhost only</strong><p>Posts to the host control panel at 127.0.0.1:6061.</p></div></div><div><span class="detail-symbol">⊘</span><div><strong>No firewall changes</strong><p>It does not proxy files or open a new listening port.</p></div></div></div>
-            <div class="helper-flags"><code>--once</code><span>Register the address once, then exit.</span><code>--interval 60s</code><span>Check the host address every 60 seconds.</span></div>
+            <div class="helper-details"><div><span class="detail-symbol">↻</span><div><strong>Checks every 30 seconds</strong><p>Tracks Wi-Fi/Ethernet changes and automatically clears a stale address when no usable LAN interface is active.</p></div></div><div><span class="detail-symbol">⌁</span><div><strong>Uses localhost only</strong><p>Posts the detected address to <code>127.0.0.1:6061</code>; it does not create a new listening port.</p></div></div><div><span class="detail-symbol">⊘</span><div><strong>No firewall changes</strong><p>It does not proxy files, change firewall rules, or send Vault traffic through itself.</p></div></div></div>
+            <div class="helper-flags"><code>--once</code><span>Detect and register the address once, then exit.</span><code>--interval 60s</code><span>Override the default 30-second check interval (minimum 5 seconds).</span></div>
+            <div class="example-note">For a native, non-Docker installation, Vaulter can inspect the host interfaces directly, so this helper is unnecessary. Source: <a href="https://github.com/Krish-006-19/vaulter/tree/main/lan-agent" target="_blank" rel="noreferrer">lan-agent on GitHub ↗</a>.</div>
           </div>
         </section>
 
@@ -285,16 +283,20 @@ go build -o ghost-vault-lan .
         </section>
 
         <section class="chapter" id="update">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 08 <span>— UPDATES &amp; PUBLISHING</span></div><h2>Refresh the app. Keep the files.</h2><p>Pull a new image, remove the old container, and recreate it with the same named volume. This is an application update—not a vault reset.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 08 <span>— UPDATES &amp; PUBLISHING</span></div><h2>Refresh the app. Keep the files.</h2><p>Pull a new image, remove the old container, and recreate it with the same named volume. This updates the application without resetting the vault data.</p></div>
           <div class="command-card"><div class="command-head"><span>UPDATE AN EXISTING INSTALLATION</span><span class="command-kind">ALL SYSTEMS · SHELL</span></div><pre><code>docker pull krish00619/ghost-vault:latest
 docker rm -f ghost-vault
-docker run -d --name ghost-vault --init --restart unless-stopped -p 127.0.0.1:6061:6061 -p 6060:6060 -p 41234:41234/udp -v ghost-vault-data:/app/data krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="update">Copy update commands <span>▢</span></button><div class="warning-note">This command uses the existing <code>ghost-vault-data</code> volume. Do not add <code>docker volume rm</code> or <code>docker compose down -v</code>.</div></div>
-          <div class="subchapter"><div><span class="subchapter-label">FOR THE PROJECT MAINTAINER</span><h3>Build and push from the project folder.</h3><p>Run from the folder containing the Dockerfile. Use a new version tag when you publish a meaningful update.</p></div></div>
-          <div class="command-card"><div class="command-head"><span>DOCKER HUB / MULTI-ARCH BUILD</span><span class="command-kind">PROJECT ROOT</span></div><pre><code>docker login -u krish00619
-docker buildx create --name ghost-vault-builder --driver docker-container --use
-docker buildx inspect --bootstrap
-docker buildx build --platform linux/amd64,linux/arm64 -t krish00619/ghost-vault:latest -t krish00619/ghost-vault:0.1.3 --push .</code></pre><button class="copy-button" data-copy="publish">Copy build &amp; push <span>▢</span></button><div class="example-note">Create the named builder once. If it already exists, use <code>docker buildx use ghost-vault-builder</code> instead of creating it again. Change <code>0.1.3</code> to the release version you intend to publish.</div></div>
-          <div class="link-row"><a href="https://hub.docker.com/r/krish00619/ghost-vault/tags" target="_blank" rel="noreferrer">View published image tags ↗</a><a href="https://github.com/Krish-006-19/ghost-vault/releases" target="_blank" rel="noreferrer">View GitHub releases ↗</a></div>
+docker run -d --name ghost-vault --init --restart unless-stopped -p 127.0.0.1:6061:6061 -p 6060:6060 -p 41234:41234/udp -v ghost-vault-data:/app/data krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="update">Copy update commands <span>▢</span></button><div class="warning-note">The existing <code>ghost-vault-data</code> volume is reused. Do not add <code>docker volume rm</code> or <code>docker compose down -v</code>. The host LAN helper is a separate host process; keep it running after updating the container.</div></div>
+          <div class="subchapter"><div><span class="subchapter-label">IMAGE TAGS / DOCKER HUB</span><h3>The image name is still ghost-vault.</h3><p>The source repository was renamed to <code>vaulter</code>; the published Docker Hub image remains <code>krish00619/ghost-vault</code>. These are the tags currently listed on Docker Hub when this journal was updated:</p></div></div>
+          <div class="example-note"><b>Available tags:</b> <code>latest</code> · <code>0.1.1</code> · <code>0.0.1</code>. Use <code>latest</code> for the current default image. A version-specific tag pins a particular published build and may not include later changes.</div>
+          <div class="subchapter"><div><span class="subchapter-label">FOR THE PROJECT MAINTAINER</span><h3>Publish through GitHub Actions.</h3><p>The Vaulter repository already contains a multi-platform Docker publishing workflow. It builds for <code>linux/amd64</code> and <code>linux/arm64</code>, runs type checks and tests, then pushes the image to Docker Hub.</p></div></div>
+          <div class="connect-steps">
+            <div class="connect-step"><span>01</span><div><strong>Add the Docker Hub credentials as repository secrets</strong><p>In Vaulter → Settings → Secrets and variables → Actions, add <code>DOCKERHUB_USERNAME</code> with value <code>krish00619</code>, and <code>DOCKERHUB_TOKEN</code> with a Docker Hub access token that has read/write permission. Do not put the token in source code.</p></div></div>
+            <div class="connect-step"><span>02</span><div><strong>Publish the latest image</strong><p>Open the <a href="https://github.com/Krish-006-19/vaulter/actions/workflows/docker-publish.yml" target="_blank" rel="noreferrer">Publish Ghost Vault image workflow ↗</a>, choose <b>Run workflow</b> on <code>main</code>, and start the run. A successful manual run publishes <code>latest</code>.</p></div></div>
+            <div class="connect-step"><span>03</span><div><strong>Publish a versioned image</strong><p>Push a version tag such as <code>vX.Y.Z</code> after updating and validating the release. The workflow derives the Docker tags from that version and also updates <code>latest</code>:</p><pre><code>git tag vX.Y.Z
+git push origin vX.Y.Z</code></pre></div></div>
+          </div>
+          <div class="link-row"><a href="https://hub.docker.com/r/krish00619/ghost-vault/tags" target="_blank" rel="noreferrer">View Docker Hub tags ↗</a><a href="https://github.com/Krish-006-19/vaulter/releases" target="_blank" rel="noreferrer">View Vaulter GitHub releases ↗</a><a href="https://github.com/Krish-006-19/vaulter/actions" target="_blank" rel="noreferrer">View GitHub Actions ↗</a></div>
         </section>
 
         <section class="chapter" id="native">
@@ -302,7 +304,7 @@ docker buildx build --platform linux/amd64,linux/arm64 -t krish00619/ghost-vault
           <div class="command-card"><div class="command-head"><span>INSTALL &amp; START THE CONTROL PANEL</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>npm ci
 npm run verify:sqlite
 npm run build
-npm start</code></pre><button class="copy-button" data-copy="npm ci\nnpm run verify:sqlite\nnpm run build\nnpm start">Copy setup commands <span>▢</span></button><div class="example-note">Open <code>http://localhost:6061</code>. Click Turn on Vault. For phone access, permit inbound TCP 6060 and use the host LAN IPv4 address.</div></div>
+npm start</code></pre><button class="copy-button" data-copy="npm ci\nnpm run verify:sqlite\nnpm run build\nnpm start">Copy setup commands <span>▢</span></button><div class="example-note">Open <code>http://localhost:6061</code>. Click Turn on Vault. Native mode detects the host LAN address directly; the Go LAN helper is only needed for Docker deployments.</div></div>
           <div class="two-command-grid"><div class="small-command"><span>DEVELOPMENT MODE</span><pre><code>npm install
 npm run dev</code></pre><button class="copy-button" data-copy="npm install\nnpm run dev">Copy <span>▢</span></button></div><div class="small-command"><span>RUN VAULT DIRECTLY</span><pre><code>npm run start:vault</code></pre><button class="copy-button" data-copy="npm run start:vault">Copy <span>▢</span></button></div></div>
         </section>
@@ -311,7 +313,7 @@ npm run dev</code></pre><button class="copy-button" data-copy="npm install\nnpm 
           <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 10 <span>— WHEN SOMETHING FEELS OFF</span></div><h2>Read the symptoms.</h2><p>Use these checks in order. Do not rebuild the image until you know which layer is failing.</p></div>
           <div class="command-card"><div class="command-head"><span>TEST FROM THE HOST COMPUTER</span><span class="command-kind">CHOOSE YOUR TERMINAL</span></div>
             <div class="os-content active" data-os-panel="windows"><pre><code>Test-NetConnection 127.0.0.1 -Port 6060
-Test-NetConnection 192.168.1.4 -Port 6060</code></pre><button class="copy-button" data-copy="Test-NetConnection 127.0.0.1 -Port 6060\nTest-NetConnection 192.168.1.4 -Port 6060">Copy commands <span>▢</span></button></div>
+Test-NetConnection HOST-LAN-IP -Port 6060</code></pre><button class="copy-button" data-copy="Test-NetConnection 127.0.0.1 -Port 6060\nTest-NetConnection HOST-LAN-IP -Port 6060">Copy commands <span>▢</span></button></div>
             <div class="os-content" data-os-panel="mac"><pre><code>nc -vz 127.0.0.1 6060
 nc -vz YOUR-MAC-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-MAC-LAN-IP 6060">Copy commands <span>▢</span></button></div>
             <div class="os-content" data-os-panel="linux"><pre><code>nc -vz 127.0.0.1 6060
@@ -320,7 +322,7 @@ nc -vz YOUR-LINUX-LAN-IP 6060</code></pre><button class="copy-button" data-copy=
           </div>
           <div class="diagnostic-table">
             <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot green"></span><strong>Host opens localhost:6060; phone cannot connect</strong></div><div class="diagnosis"><p>Check the LAN IP, host firewall, same Wi-Fi, and router client isolation. Test the exact host address from the phone.</p><code>http://HOST-LAN-IP:6060</code></div></div>
-            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>QR opens a 172.x address or times out</strong></div><div class="diagnosis"><p>You may have selected a Docker/WSL virtual adapter. Use the Wi-Fi/Ethernet address on the host, commonly a private 192.168.x.x or 10.x.x.x address.</p></div></div>
+            <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>QR has no address or does not open</strong></div><div class="diagnosis"><p>On Docker deployments, confirm the LAN helper is running on the host and that the read-only address field in the control panel shows the physical Wi-Fi/Ethernet IPv4. The helper filters Docker/WSL virtual interfaces and clears stale addresses when the host disconnects.</p></div></div>
             <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot red"></span><strong>Host localhost:6060 does not open</strong></div><div class="diagnosis"><p>Confirm that you clicked Turn on Vault, the container is running, and the Vault process is ready.</p><code>docker ps</code><code>docker logs --tail 100 ghost-vault</code></div></div>
             <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot amber"></span><strong>docker port does not show 0.0.0.0:6060</strong></div><div class="diagnosis"><p>The container may have been created with a loopback-only mapping. Recreate it using <code>-p 6060:6060</code>. Keep 6061 loopback-only.</p></div></div>
             <div class="diagnostic-row"><div class="symptom"><span class="symptom-dot red"></span><strong>Phone can reach the host, then disconnects</strong></div><div class="diagnosis"><p>Check that the host stays awake, Wi-Fi stays connected, the Vault stays on, and the host IP did not change.</p></div></div>
@@ -332,7 +334,7 @@ docker logs --tail 100 ghost-vault
 docker volume inspect ghost-vault-data</code></pre><button class="copy-button" data-copy="docker ps --filter name=ghost-vault\ndocker port ghost-vault\ndocker logs --tail 100 ghost-vault\ndocker volume inspect ghost-vault-data">Copy diagnostics <span>▢</span></button></div>
         </section>
 
-        <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Vaulter Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/ghost-vault" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
+        <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Vaulter Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/vaulter" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
         <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Vaulter repository README, package scripts and Docker configuration.</span><span>LAST PREPARED · NOV 2026</span></div>
       </div>
     </main>
