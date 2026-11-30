@@ -1,38 +1,45 @@
-GHOST VAULT FIELD JOURNAL — STATIC DOCUMENTATION UI
-===================================================
+VAULTER FIELD JOURNAL — STATIC DOCUMENTATION UI
+================================================
 
-This ZIP contains only the frontend documentation website. It has no backend,
-server, build step, npm install, or external JavaScript dependency.
+This repository contains the static frontend documentation website. It has no
+backend, server, build step, npm install, or external JavaScript dependency.
 
 FILES
 -----
 index.html          Main documentation page
-assets/styles.css  Responsive visual design
-assets/app.js      OS tabs, command copy, search, navigation and reading progress
-assets/mark.svg    Small site icon
+assets/styles.css   Responsive visual design
+assets/app.js       OS tabs, command copy, search, navigation and reading progress
+assets/mark.svg     Small site icon
 
 OPEN LOCALLY
 ------------
-1. Extract the ZIP.
+1. Clone or download this repository.
 2. Open index.html in a modern browser.
-3. Use the operating-system tabs to view Windows, macOS or Linux commands.
-4. Use the Copy buttons to copy each command.
+3. Use the operating-system tabs to view Windows, macOS or Linux instructions.
+4. Use the Copy buttons to copy commands.
 
-The site is static. You can host the extracted folder on GitHub Pages, Netlify,
-Cloudflare Pages, or any static file host. Keep the relative assets/ folder beside
-index.html.
+The site is static. It can be hosted on GitHub Pages, Netlify, Cloudflare Pages,
+or any static file host. Keep the relative assets/ folder beside index.html.
 
 CONTENT NOTES
 -------------
-- Docker Hub image: krish00619/ghost-vault
-- Control Panel: http://localhost:6061 (host-only)
+- Source repository: https://github.com/Krish-006-19/vaulter
+- Docker Hub image: krish00619/ghost-vault (the image name remains unchanged)
+- Host control panel: http://localhost:6061 (host-only; do not expose it to LAN)
 - Vault dashboard: TCP 6060 (LAN clients)
+- Optional peer discovery: UDP 41234
 - Persistent Docker volume: ghost-vault-data mounted at /app/data
-- The LAN helper source is currently documented from the feature/lan-connectivity
-  branch. Prebuilt release downloads should only be linked once a GitHub Release
-  actually contains the matching binary assets.
-- Linux firewall behaviour varies by firewall backend. The guide specifically
-  warns that Docker-published ports can bypass UFW's regular INPUT rules.
+- Docker host LAN auto-detection requires the Go helper in vaulter/lan-agent.
+  It posts the host's detected private IPv4 address to 127.0.0.1:6061 and checks
+  every 30 seconds. Build it from the main branch with Go 1.23+; keep it running.
+- Native non-Docker mode detects the host network address directly and does not
+  require the Go helper.
+- No prebuilt LAN helper binaries are currently attached to Vaulter GitHub Releases.
+- Docker image tags shown in the journal at this update: latest, 0.1.1, 0.0.1.
+- LAN traffic uses HTTP/WebSocket rather than TLS, and stored files are not
+  application-encrypted at rest. Keep the service on a trusted private network.
+- Linux firewall behaviour varies by firewall backend. Docker-published ports can
+  bypass UFW's regular INPUT rules; inspect the active backend before changing rules.
 
 The macOS firewall commands add/unblock Docker Desktop's backend application;
 Windows uses a private-profile, local-subnet, TCP 6060 firewall rule; Linux
