@@ -59,6 +59,9 @@
       if (button.dataset.copy === 'compose-win') text = 'Copy-Item .env.example .env\nnotepad .env\n# Set DOCKER_IMAGE=krish00619/ghost-vault:latest\ndocker compose up -d';
       if (button.dataset.copy === 'compose-unix') text = 'cp .env.example .env\n# Edit .env and set DOCKER_IMAGE=krish00619/ghost-vault:latest\n${EDITOR:-nano} .env\ndocker compose up -d';
       if (button.dataset.copy === 'update') text = 'docker pull krish00619/ghost-vault:latest\ndocker rm -f ghost-vault\ndocker run -d --name ghost-vault --init --restart unless-stopped -p 127.0.0.1:6061:6061 -p 6060:6060 -p 41234:41234/udp -v ghost-vault-data:/app/data krish00619/ghost-vault:latest';
+      if (button.dataset.copy === 'remove-run') text = 'docker rm -f ghost-vault\ndocker image ls krish00619/ghost-vault\ndocker image rm krish00619/ghost-vault:latest';
+      if (button.dataset.copy === 'remove-check') text = 'docker ps -a --filter name=ghost-vault\ndocker image ls krish00619/ghost-vault\ndocker volume ls --filter name=ghost-vault-data';
+      if (button.dataset.copy === 'remove-iptables') text = 'LAN_CIDR="192.168.1.0/24"\nsudo iptables -D DOCKER-USER -p tcp --dport 6060 -s "$LAN_CIDR" -j ACCEPT\nsudo iptables -D DOCKER-USER -p tcp --dport 6060 -j DROP';
       if (button.dataset.copy === 'publish') text = 'docker login -u krish00619\ndocker buildx create --name ghost-vault-builder --driver docker-container --use\ndocker buildx inspect --bootstrap\ndocker buildx build --platform linux/amd64,linux/arm64 -t krish00619/ghost-vault:latest -t krish00619/ghost-vault:0.1.3 --push .';
       copyText(text, button);
     });
