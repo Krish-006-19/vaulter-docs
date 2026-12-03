@@ -29,6 +29,8 @@ CONTENT NOTES
 - Vault dashboard: TCP 6060 (LAN clients)
 - Optional peer discovery: UDP 41234
 - Persistent Docker volume: ghost-vault-data mounted at /app/data
+- The documentation includes a dedicated uninstall chapter for Docker Run and Compose installations, with separate preserve-data and permanent-data-deletion paths.
+- Removing the Vaulter container and image does not remove the persistent volume or uninstall Docker itself.
 - Docker host LAN auto-detection uses a prebuilt helper from the latest
   Vaulter GitHub Release; end users do not need Go. Six binaries are built for
   Windows/macOS/Linux on amd64/arm64, with SHA256SUMS.
