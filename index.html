@@ -83,7 +83,7 @@
         <section class="chapter" id="start-guide">
           <div class="chapter-heading"><div class="chapter-kicker">BEFORE YOU BEGIN <span>— FIELD NOTE 00</span></div><h2>First, know the three parts.</h2><p>Vaulter is easier to use when you know which machine does what. One computer hosts the vault; other devices simply visit it.</p></div>
           <div class="three-parts">
-            <article class="part-card"><div class="part-number">A</div><div class="part-icon">▣</div><h3>The host</h3><p>The Windows, Mac, or Linux computer running Docker. It stores the family's database and files.</p><span class="part-tag">DOCKER RUNS HERE</span></article>
+            <article class="part-card"><div class="part-number">A</div><div class="part-icon">▣</div><h3>The host</h3><p>The Windows, Mac, or Ubuntu computer running Docker. It stores the family's database and files.</p><span class="part-tag">DOCKER RUNS HERE</span></article>
             <article class="part-card"><div class="part-number">B</div><div class="part-icon">⌘</div><h3>The control panel</h3><p>A private page on the host. It starts and stops the vault and shows the session access code.</p><span class="part-tag">HOST ONLY · 6061</span></article>
             <article class="part-card"><div class="part-number">C</div><div class="part-icon">▧</div><h3>Family devices</h3><p>Phones, tablets, and laptops on the same Wi-Fi. They open the dashboard in a normal browser.</p><span class="part-tag">LAN · 6060</span></article>
           </div>
@@ -95,7 +95,7 @@
           <div class="os-switcher-wrap"><div class="os-switcher-label">I AM USING</div><div class="os-switcher" role="tablist" aria-label="Choose your operating system">
             <button class="os-tab active" role="tab" aria-selected="true" data-os="windows"><span>⊞</span> Windows</button>
             <button class="os-tab" role="tab" aria-selected="false" data-os="mac"><span>◉</span> macOS</button>
-            <button class="os-tab" role="tab" aria-selected="false" data-os="linux"><span>◈</span> Linux</button>
+            <button class="os-tab" role="tab" aria-selected="false" data-os="linux"><span>◈</span> Ubuntu</button>
           </div></div>
 
           <div class="os-content active" data-os-panel="windows">
@@ -129,7 +129,7 @@ docker run -d --name ghost-vault --init --restart unless-stopped \
           </div>
 
           <div class="os-content" data-os-panel="linux">
-            <div class="os-intro"><div class="os-symbol">◈</div><div><h3>Linux host</h3><p>Install Docker Engine and the Compose plugin for your distribution. The commands here assume Docker is installed and the daemon is running.</p><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noreferrer">Linux installation guide ↗</a></div></div>
+            <div class="os-intro"><div class="os-symbol">◈</div><div><h3>Ubuntu host</h3><p>Install Docker Engine and the Compose plugin for Ubuntu. The commands here assume Docker is installed and the daemon is running.</p><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noreferrer">Ubuntu installation guide ↗</a></div></div>
             <div class="command-card"><div class="command-head"><span>01 / CHECK DOCKER</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo systemctl enable --now docker
 docker version
 docker compose version</code></pre><button class="copy-button" data-copy="sudo systemctl enable --now docker\ndocker version\ndocker compose version">Copy commands <span>▢</span></button><div class="example-note">If Docker reports a permission error, prefix Docker commands with <code>sudo</code>, or configure a trusted user for Docker access. Membership in the Docker group grants root-equivalent privileges.</div></div>
@@ -149,7 +149,7 @@ sudo docker run -d --name ghost-vault --init --restart unless-stopped \
 notepad .env
 # Set DOCKER_IMAGE=krish00619/ghost-vault:latest
 docker compose up -d</code></pre><button class="copy-button" data-copy="compose-win">Copy commands <span>▢</span></button></div>
-          <div class="command-card"><div class="command-head"><span>macOS / LINUX TERMINAL</span><span class="command-kind">COMPOSE</span></div><pre><code>cp .env.example .env
+          <div class="command-card"><div class="command-head"><span>macOS / UBUNTU TERMINAL</span><span class="command-kind">COMPOSE</span></div><pre><code>cp .env.example .env
 # Edit .env and set DOCKER_IMAGE=krish00619/ghost-vault:latest
 ${EDITOR:-nano} .env
 docker compose up -d</code></pre><button class="copy-button" data-copy="compose-unix">Copy commands <span>▢</span></button></div>
@@ -212,24 +212,24 @@ sudo /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp "$BACKEND"</co
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --listapps</code></pre><button class="copy-button" data-copy="sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate\nsudo /usr/libexec/ApplicationFirewall/socketfilterfw --listapps">Copy commands <span>▢</span></button></div>
           </div>
           <div class="os-content" data-os-panel="linux">
-            <div class="command-card"><div class="command-head"><span>LINUX / CHECK DOCKER AND FIREWALL</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo systemctl status docker
+            <div class="command-card"><div class="command-head"><span>UBUNTU / CHECK DOCKER AND FIREWALL</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo systemctl status docker
 sudo ufw status verbose
 sudo iptables -S DOCKER-USER</code></pre><button class="copy-button" data-copy="sudo systemctl status docker\nsudo ufw status verbose\nsudo iptables -S DOCKER-USER">Copy commands <span>▢</span></button><div class="example-note"><b>Important:</b> Docker-published traffic can be diverted before UFW's normal INPUT rules. Do not assume <code>sudo ufw allow 6060/tcp</code> will control the published container port.</div></div>
-            <div class="command-card"><div class="command-head"><span>LINUX / OPTIONAL SUBNET FILTER</span><span class="command-kind">ADVANCED · IPTABLES BACKEND</span></div><p>Only use this when <code>DOCKER-USER</code> exists and Docker uses its iptables firewall backend. Replace <code>192.168.1.0/24</code> with your actual trusted LAN subnet. This allows that subnet and drops other forwarded connections to container port 6060.</p><pre><code>LAN_CIDR="192.168.1.0/24"
+            <div class="command-card"><div class="command-head"><span>UBUNTU / OPTIONAL SUBNET FILTER</span><span class="command-kind">ADVANCED · IPTABLES BACKEND</span></div><p>Only use this when <code>DOCKER-USER</code> exists and Docker uses its iptables firewall backend. Replace <code>192.168.1.0/24</code> with your actual trusted LAN subnet. This allows that subnet and drops other forwarded connections to container port 6060.</p><pre><code>LAN_CIDR="192.168.1.0/24"
 sudo iptables -I DOCKER-USER 1 \
   -p tcp --dport 6060 -s "$LAN_CIDR" -j ACCEPT
 sudo iptables -I DOCKER-USER 2 \
   -p tcp --dport 6060 -j DROP
 sudo iptables -S DOCKER-USER</code></pre><button class="copy-button" data-copy="LAN_CIDR=&quot;192.168.1.0/24&quot;\nsudo iptables -I DOCKER-USER 1 \\\n  -p tcp --dport 6060 -s &quot;$LAN_CIDR&quot; -j ACCEPT\nsudo iptables -I DOCKER-USER 2 \\\n  -p tcp --dport 6060 -j DROP\nsudo iptables -S DOCKER-USER">Copy commands <span>▢</span></button><div class="warning-note">Do not run these rules blindly. The rule is not persistent across every distribution/reboot, and the subnet must match your LAN. If the chain is absent or Docker uses its nftables backend, use the firewall integration for that backend instead.</div></div>
-            <div class="command-card compact-command"><div class="command-head"><span>LINUX / FIREWALLD STATUS</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo firewall-cmd --get-active-zones
+            <div class="command-card compact-command"><div class="command-head"><span>UBUNTU / OPTIONAL FIREWALLD STATUS</span><span class="command-kind">TERMINAL</span></div><pre><code>sudo firewall-cmd --get-active-zones
 sudo firewall-cmd --zone=docker --list-all</code></pre><button class="copy-button" data-copy="sudo firewall-cmd --get-active-zones\nsudo firewall-cmd --zone=docker --list-all">Copy commands <span>▢</span></button><p class="subtle-note">Docker can create a dedicated <code>docker</code> zone and forwarding policy when firewalld is enabled. Inspect the active zone before changing rules.</p></div>
           </div>
-          <div class="footnote-source">Why this differs by OS: Docker Desktop forwards published traffic through its backend process on Windows and macOS. Native Docker Engine on Linux installs packet-filter rules itself. Read the official <a href="https://docs.docker.com/desktop/features/networking/" target="_blank" rel="noreferrer">Docker Desktop networking guide ↗</a> and <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noreferrer">Linux firewall guide ↗</a>.</div>
+          <div class="footnote-source">Why this differs by OS: Docker Desktop forwards published traffic through its backend process on Windows and macOS. Native Docker Engine on Ubuntu installs packet-filter rules itself. Read the official <a href="https://docs.docker.com/desktop/features/networking/" target="_blank" rel="noreferrer">Docker Desktop networking guide ↗</a> and <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noreferrer">Ubuntu firewall guide ↗</a>.</div>
         </section>
 
         <section class="chapter" id="lan-helper">
           <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>In Docker, the container cannot inspect the host computer's physical Wi-Fi/Ethernet interfaces. The host-side helper discovers the host's private IPv4 address and registers it with the control panel through localhost. This is what enables automatic LAN address display and host-generated QR codes in Docker deployments.</p></div>
-          <div class="helper-card"><div class="helper-header"><span class="helper-chip">REQUIRED FOR DOCKER AUTO-DETECTION</span><span class="helper-lang">GO · WINDOWS · macOS · LINUX</span></div><h3>Build the helper from the main branch</h3><p>There are no published helper binaries in the Vaulter GitHub Releases page at this time. Build the small helper from the current <code>main</code> branch with Go 1.23 or newer. Keep its terminal process running while you use the Docker-hosted Vault.</p>
+          <div class="helper-card"><div class="helper-header"><span class="helper-chip">REQUIRED FOR DOCKER AUTO-DETECTION</span><span class="helper-lang">GO · WINDOWS · macOS · UBUNTU</span></div><h3>Build the helper from the main branch</h3><p>There are no published helper binaries in the Vaulter GitHub Releases page at this time. Build the small helper from the current <code>main</code> branch with Go 1.23 or newer. Keep its terminal process running while you use the Docker-hosted Vault.</p>
             <div class="os-content active" data-os-panel="windows">
               <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
 cd vaulter\lan-agent
@@ -247,7 +247,7 @@ go build -o vaulter-lan .
 ./vaulter-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter/lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan .\n./vaulter-lan">Copy commands <span>▢</span></button></div>
             </div>
             <div class="os-content" data-os-panel="linux">
-              <div class="command-card dark-command"><div class="command-head"><span>LINUX TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
+              <div class="command-card dark-command"><div class="command-head"><span>UBUNTU TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
 cd vaulter/lan-agent
 go version
 go test ./...
@@ -317,7 +317,7 @@ Test-NetConnection HOST-LAN-IP -Port 6060</code></pre><button class="copy-button
             <div class="os-content" data-os-panel="mac"><pre><code>nc -vz 127.0.0.1 6060
 nc -vz YOUR-MAC-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-MAC-LAN-IP 6060">Copy commands <span>▢</span></button></div>
             <div class="os-content" data-os-panel="linux"><pre><code>nc -vz 127.0.0.1 6060
-nc -vz YOUR-LINUX-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-LINUX-LAN-IP 6060">Copy commands <span>▢</span></button></div>
+nc -vz YOUR-UBUNTU-LAN-IP 6060</code></pre><button class="copy-button" data-copy="nc -vz 127.0.0.1 6060\nnc -vz YOUR-UBUNTU-LAN-IP 6060">Copy commands <span>▢</span></button></div>
             <div class="example-note">A successful host-side test confirms the local published port. Then open <code>http://HOST-LAN-IP:6060</code> on a second device. A host-side test alone does not prove that the firewall/router permits a second device.</div>
           </div>
           <div class="diagnostic-table">
