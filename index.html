@@ -228,35 +228,25 @@ sudo firewall-cmd --zone=docker --list-all</code></pre><button class="copy-butto
         </section>
 
         <section class="chapter" id="lan-helper">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>In Docker, the container cannot inspect the host computer's physical Wi-Fi/Ethernet interfaces. The host-side helper discovers the host's private IPv4 address and registers it with the control panel through localhost. This is what enables automatic LAN address display and host-generated QR codes in Docker deployments.</p></div>
-          <div class="helper-card"><div class="helper-header"><span class="helper-chip">REQUIRED FOR DOCKER AUTO-DETECTION</span><span class="helper-lang">GO · WINDOWS · macOS · UBUNTU</span></div><h3>Build the helper from the main branch</h3><p>There are no published helper binaries in the Vaulter GitHub Releases page at this time. Build the small helper from the current <code>main</code> branch with Go 1.23 or newer. Keep its terminal process running while you use the Docker-hosted Vault.</p>
-            <div class="os-content active" data-os-panel="windows">
-              <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
-cd vaulter\lan-agent
-go version
-go test ./...
-go build -o vaulter-lan.exe .
-.\vaulter-lan.exe</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter\\lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan.exe .\n.\\vaulter-lan.exe">Copy commands <span>▢</span></button></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 05 <span>— HELP THE HOST FIND ITSELF</span></div><h2>Run the LAN helper.</h2><p>In Docker, the container cannot inspect the host computer's physical Wi-Fi/Ethernet interfaces. Run the prebuilt helper on the Docker host to detect its private IPv4 address and register it with the host control panel. The helper is a small companion process; it does not carry file traffic.</p></div>
+          <div class="helper-card"><div class="helper-header"><span class="helper-chip">DOCKER HOST COMPANION</span><span class="helper-lang">WINDOWS · macOS · LINUX</span></div><h3>Download a ready-to-run binary</h3><p>You do not need to install Go or clone the Vaulter source repository. Open the <a href="https://github.com/Krish-006-19/vaulter/releases/latest" target="_blank" rel="noreferrer">latest Vaulter Release ↗</a> and download the file matching your host operating system and CPU architecture.</p>
+            <div class="diagnostic-table">
+              <div class="diagnostic-row"><div class="symptom"><strong>Windows x64</strong></div><div class="diagnosis"><code>vaulter-lan-agent-windows-amd64.exe</code></div></div>
+              <div class="diagnostic-row"><div class="symptom"><strong>Windows ARM64</strong></div><div class="diagnosis"><code>vaulter-lan-agent-windows-arm64.exe</code></div></div>
+              <div class="diagnostic-row"><div class="symptom"><strong>macOS Intel</strong></div><div class="diagnosis"><code>vaulter-lan-agent-darwin-amd64</code></div></div>
+              <div class="diagnostic-row"><div class="symptom"><strong>macOS Apple Silicon</strong></div><div class="diagnosis"><code>vaulter-lan-agent-darwin-arm64</code></div></div>
+              <div class="diagnostic-row"><div class="symptom"><strong>Linux x64</strong></div><div class="diagnosis"><code>vaulter-lan-agent-linux-amd64</code></div></div>
+              <div class="diagnostic-row"><div class="symptom"><strong>Linux ARM64</strong></div><div class="diagnosis"><code>vaulter-lan-agent-linux-arm64</code></div></div>
             </div>
-            <div class="os-content" data-os-panel="mac">
-              <div class="command-card dark-command"><div class="command-head"><span>macOS TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
-cd vaulter/lan-agent
-go version
-go test ./...
-go build -o vaulter-lan .
-./vaulter-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter/lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan .\n./vaulter-lan">Copy commands <span>▢</span></button></div>
-            </div>
-            <div class="os-content" data-os-panel="linux">
-              <div class="command-card dark-command"><div class="command-head"><span>UBUNTU TERMINAL</span><span class="command-kind">GO 1.23+</span></div><pre><code>git clone --depth 1 https://github.com/Krish-006-19/vaulter.git
-cd vaulter/lan-agent
-go version
-go test ./...
-go build -o vaulter-lan .
-./vaulter-lan</code></pre><button class="copy-button" data-copy="git clone --depth 1 https://github.com/Krish-006-19/vaulter.git\ncd vaulter/lan-agent\ngo version\ngo test ./...\ngo build -o vaulter-lan .\n./vaulter-lan">Copy commands <span>▢</span></button></div>
-            </div>
-            <div class="helper-details"><div><span class="detail-symbol">↻</span><div><strong>Checks every 30 seconds</strong><p>Tracks Wi-Fi/Ethernet changes and automatically clears a stale address when no usable LAN interface is active.</p></div></div><div><span class="detail-symbol">⌁</span><div><strong>Uses localhost only</strong><p>Posts the detected address to <code>127.0.0.1:6061</code>; it does not create a new listening port.</p></div></div><div><span class="detail-symbol">⊘</span><div><strong>No firewall changes</strong><p>It does not proxy files, change firewall rules, or send Vault traffic through itself.</p></div></div></div>
-            <div class="helper-flags"><code>--once</code><span>Detect and register the address once, then exit.</span><code>--interval 60s</code><span>Override the default 30-second check interval (minimum 5 seconds).</span></div>
-            <div class="example-note">For a native, non-Docker installation, Vaulter can inspect the host interfaces directly, so this helper is unnecessary. Source: <a href="https://github.com/Krish-006-19/vaulter/tree/main/lan-agent" target="_blank" rel="noreferrer">lan-agent on GitHub ↗</a>.</div>
+            <div class="command-card dark-command"><div class="command-head"><span>WINDOWS POWERSHELL</span><span class="command-kind">RUN FROM DOWNLOADS</span></div><pre><code>cd "$HOME\Downloads"
+.\vaulter-lan-agent-windows-amd64.exe</code></pre></div>
+            <div class="command-card dark-command"><div class="command-head"><span>macOS / LINUX TERMINAL</span><span class="command-kind">RUN FROM DOWNLOADS</span></div><pre><code>cd ~/Downloads
+chmod +x ./vaulter-lan-agent-darwin-arm64
+./vaulter-lan-agent-darwin-arm64</code></pre><p class="subtle-note">Use the downloaded filename that matches your OS and CPU. For Intel macOS, use the <code>darwin-amd64</code> file; on Linux, use the matching <code>linux-*</code> file.</p></div>
+            <div class="helper-details"><div><span class="detail-symbol">↻</span><div><strong>Checks every 30 seconds</strong><p>Tracks Wi-Fi/Ethernet changes and clears stale addresses when no usable LAN interface is active.</p></div></div><div><span class="detail-symbol">⌁</span><div><strong>Uses localhost only</strong><p>Registers the detected address with <code>127.0.0.1:6061</code>; it opens no listening port.</p></div></div><div><span class="detail-symbol">⊘</span><div><strong>No Go or administrator access</strong><p>The prebuilt binary needs neither a Go installation nor elevated privileges.</p></div></div></div>
+            <div class="helper-flags"><code>--once</code><span>Detect and register the address once, then exit.</span><code>--interval 60s</code><span>Override the default 30-second polling interval (minimum 5 seconds).</span></div>
+            <div class="example-note"><b>First release not visible yet?</b> The maintainer must run <a href="https://github.com/Krish-006-19/vaulter/actions/workflows/lan-agent.yml" target="_blank" rel="noreferrer">Build Vaulter LAN helper ↗</a> from the <code>main</code> branch with <code>publish_release</code> enabled. This publishes the cross-platform binaries and SHA-256 checksums. Until then, build from <a href="https://github.com/Krish-006-19/vaulter/tree/main/lan-agent" target="_blank" rel="noreferrer">the helper source ↗</a> with Go 1.23+.</div>
+            <div class="example-note">For a native, non-Docker installation, Vaulter detects host interfaces directly and does not need this helper. Without the helper in Docker mode, the Vault still works: enter <code>http://HOST-LAN-IP:6060</code> manually and use the session access code. Only automatic address display and QR generation need the helper.</div>
           </div>
         </section>
 
