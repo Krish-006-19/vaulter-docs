@@ -29,8 +29,9 @@
         <a class="nav-link" href="#daily-use"><span class="nav-number">06</span><span>Daily commands</span></a>
         <a class="nav-link" href="#keep-safe"><span class="nav-number">07</span><span>Keep your files safe</span></a>
         <a class="nav-link" href="#update"><span class="nav-number">08</span><span>Update &amp; publish</span></a>
-        <a class="nav-link" href="#native"><span class="nav-number">09</span><span>Run without Docker</span></a>
-        <a class="nav-link" href="#troubleshoot"><span class="nav-number">10</span><span>Troubleshooting</span></a>
+        <a class="nav-link" href="#remove"><span class="nav-number">09</span><span>Uninstall Vaulter</span></a>
+        <a class="nav-link" href="#native"><span class="nav-number">10</span><span>Run without Docker</span></a>
+        <a class="nav-link" href="#troubleshoot"><span class="nav-number">11</span><span>Troubleshooting</span></a>
       </nav>
       <div class="sidebar-bottom">
         <div class="privacy-note"><span class="privacy-icon">◈</span><div><strong>Local-first by design</strong><p>Your vault lives on the host computer. Family devices use a browser on the same trusted network.</p></div></div>
@@ -289,8 +290,34 @@ git push origin vX.Y.Z</code></pre></div></div>
           <div class="link-row"><a href="https://hub.docker.com/r/krish00619/ghost-vault/tags" target="_blank" rel="noreferrer">View Docker Hub tags ↗</a><a href="https://github.com/Krish-006-19/vaulter/releases" target="_blank" rel="noreferrer">View Vaulter GitHub releases ↗</a><a href="https://github.com/Krish-006-19/vaulter/actions" target="_blank" rel="noreferrer">View GitHub Actions ↗</a></div>
         </section>
 
+        <section class="chapter" id="remove">
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 09 <span>— CLEAN REMOVAL</span></div><h2>Remove Vaulter from this computer.</h2><p>This removes the Vaulter Docker container and downloaded image. You can either keep the vault data for a later reinstall or permanently delete it as a separate step.</p></div>
+          <div class="journal-callout danger"><span class="callout-mark">!</span><div><strong>Decide what to do with your files first.</strong><p>The container and image are the application. The <code>ghost-vault-data</code> volume holds the database, stored files, settings and session-signing key. Removing the container or image does not erase that volume. Removing the volume permanently deletes the vault.</p></div></div>
+          <div class="subchapter"><div><span class="subchapter-label">STEP 01 / STOP THE COMPANION</span><h3>Stop the LAN helper.</h3><p>First click <b>Turn off Vault</b> in the host Control Panel. If the LAN helper is running in a terminal or PowerShell window, press <code>Ctrl+C</code> there. Then delete the downloaded <code>vaulter-lan-agent</code> binary from your Downloads folder if you no longer need it. The helper is a separate host process, not part of the Docker image.</p></div></div>
+          <div class="subchapter"><div><span class="subchapter-label">STEP 02 / REMOVE THE APPLICATION</span><h3>For a docker run installation</h3><p>Run these commands in PowerShell, macOS Terminal or Linux Terminal. They remove the container and the locally downloaded Vaulter image, but leave the vault volume untouched.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>REMOVE CONTAINER AND IMAGE</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>docker rm -f ghost-vault
+docker image ls krish00619/ghost-vault
+docker image rm krish00619/ghost-vault:latest</code></pre><button class="copy-button" data-copy="remove-run">Copy commands <span>▢</span></button><div class="example-note">The image-list command shows the tags installed on this computer. Remove each tag you no longer need with <code>docker image rm krish00619/ghost-vault:TAG</code>. If you used a different image name, substitute it.</div></div>
+          <div class="subchapter"><div><span class="subchapter-label">ALTERNATIVE / DOCKER COMPOSE</span><h3>For a Compose installation</h3><p>Open the folder containing the Compose file and run the matching down command. Use the same <code>-f</code> option and Compose file you used when starting Vaulter, if applicable.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>REMOVE COMPOSE CONTAINER AND NETWORK</span><span class="command-kind">KEEP VAULT DATA</span></div><pre><code>docker compose down</code></pre><button class="copy-button" data-copy="docker compose down">Copy command <span>▢</span></button><p class="subtle-note">This removes the Compose container and its project network but keeps <code>ghost-vault-data</code>. Then remove the image using the <code>docker image rm</code> command above. If you installed with <code>docker-compose.linux.yml</code>, use <code>docker compose -f docker-compose.linux.yml down</code>.</p></div>
+          <div class="subchapter"><div><span class="subchapter-label">OPTIONAL / PERMANENT DATA DELETION</span><h3>Delete the vault data too.</h3><p>Only do this when you are certain you no longer need the files or database. Stop and remove the container first.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>DOCKER RUN / DELETE THE NAMED VOLUME</span><span class="command-kind">IRREVERSIBLE</span></div><pre><code>docker volume rm ghost-vault-data</code></pre><button class="copy-button" data-copy="docker volume rm ghost-vault-data">Copy command <span>▢</span></button><div class="warning-note">This permanently deletes the entire Vaulter vault stored in that volume. It is not needed to uninstall the application. Back up the volume before running this command if you might need the data later.</div></div>
+          <div class="command-card"><div class="command-head"><span>DOCKER COMPOSE / DELETE THE NAMED VOLUME</span><span class="command-kind">IRREVERSIBLE</span></div><pre><code>docker compose down --volumes</code></pre><button class="copy-button" data-copy="docker compose down --volumes">Copy command <span>▢</span></button><div class="warning-note">Use this instead of plain <code>docker compose down</code> when you intentionally want to delete the Compose-managed <code>ghost-vault-data</code> volume as well. Run it from the same Compose project directory and with the same Compose file options used during installation.</div></div>
+          <div class="subchapter"><div><span class="subchapter-label">STEP 03 / OPTIONAL NETWORK CLEANUP</span><h3>Undo Vaulter-specific firewall changes.</h3><p>Only reverse rules you added for Vaulter. Do not remove general Docker firewall configuration if you still use Docker for other applications.</p></div></div>
+          <div class="command-card compact-command"><div class="command-head"><span>WINDOWS / REMOVE THE VAULTER RULE</span><span class="command-kind">POWERSHELL · ADMIN</span></div><pre><code>Remove-NetFirewallRule -DisplayName "Vaulter Docker LAN 6060"</code></pre><button class="copy-button" data-copy="Remove-NetFirewallRule -DisplayName &quot;Vaulter Docker LAN 6060&quot;">Copy command <span>▢</span></button></div>
+          <div class="example-note"><b>macOS:</b> If you added Docker Desktop's backend in System Settings → Network → Firewall → Options solely for Vaulter, remove that application entry there. It is a Docker Desktop-wide permission, not a Vaulter-only rule; keep it if other Docker containers still need network access.</div>
+          <div class="command-card compact-command"><div class="command-head"><span>UBUNTU / REMOVE THE OPTIONAL IPTABLES RULES</span><span class="command-kind">ONLY IF YOU ADDED THEM</span></div><pre><code>LAN_CIDR="192.168.1.0/24"
+sudo iptables -D DOCKER-USER -p tcp --dport 6060 -s "$LAN_CIDR" -j ACCEPT
+sudo iptables -D DOCKER-USER -p tcp --dport 6060 -j DROP</code></pre><button class="copy-button" data-copy="LAN_CIDR=&quot;192.168.1.0/24&quot;\nsudo iptables -D DOCKER-USER -p tcp --dport 6060 -s &quot;$LAN_CIDR&quot; -j ACCEPT\nsudo iptables -D DOCKER-USER -p tcp --dport 6060 -j DROP">Copy commands <span>▢</span></button><p class="subtle-note">Replace the example subnet with the exact LAN CIDR used when adding the rules in Chapter 04. Do not run these deletion commands if you did not add those rules.</p></div>
+          <div class="subchapter"><div><span class="subchapter-label">VERIFY THE RESULT</span><h3>Check what remains.</h3><p>These commands list any matching containers, image tags and volumes. An empty result means that resource is no longer present.</p></div></div>
+          <div class="command-card"><div class="command-head"><span>CHECK VAULTER DOCKER RESOURCES</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>docker ps -a --filter name=ghost-vault
+docker image ls krish00619/ghost-vault
+docker volume ls --filter name=ghost-vault-data</code></pre><button class="copy-button" data-copy="remove-check">Copy checks <span>▢</span></button><div class="example-note">A plain <code>docker run</code> installation uses Docker's default bridge network, so there is no separate Vaulter network to remove. Compose removes its project network when you run <code>docker compose down</code>.</div></div>
+          <div class="journal-callout"><span class="callout-mark">i</span><div><strong>This does not uninstall Docker itself.</strong><p>Docker Desktop or Docker Engine remains installed and can continue running other containers. Use the Docker documentation for your operating system if your goal is to uninstall the entire Docker platform.</p></div></div>
+        </section>
+
         <section class="chapter" id="native">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 09 <span>— WITHOUT DOCKER</span></div><h2>Run the host directly.</h2><p>For development or a native host install, use Node.js. The minimum versions documented by the repository are Node.js 22.18+ and npm 10+.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 10 <span>— WITHOUT DOCKER</span></div><h2>Run the host directly.</h2><p>For development or a native host install, use Node.js. The minimum versions documented by the repository are Node.js 22.18+ and npm 10+.</p></div>
           <div class="command-card"><div class="command-head"><span>INSTALL &amp; START THE CONTROL PANEL</span><span class="command-kind">ALL SYSTEMS</span></div><pre><code>npm ci
 npm run verify:sqlite
 npm run build
@@ -300,7 +327,7 @@ npm run dev</code></pre><button class="copy-button" data-copy="npm install\nnpm 
         </section>
 
         <section class="chapter" id="troubleshoot">
-          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 10 <span>— WHEN SOMETHING FEELS OFF</span></div><h2>Read the symptoms.</h2><p>Use these checks in order. Do not rebuild the image until you know which layer is failing.</p></div>
+          <div class="chapter-heading"><div class="chapter-kicker">CHAPTER 11 <span>— WHEN SOMETHING FEELS OFF</span></div><h2>Read the symptoms.</h2><p>Use these checks in order. Do not rebuild the image until you know which layer is failing.</p></div>
           <div class="command-card"><div class="command-head"><span>TEST FROM THE HOST COMPUTER</span><span class="command-kind">CHOOSE YOUR TERMINAL</span></div>
             <div class="os-content active" data-os-panel="windows"><pre><code>Test-NetConnection 127.0.0.1 -Port 6060
 Test-NetConnection HOST-LAN-IP -Port 6060</code></pre><button class="copy-button" data-copy="Test-NetConnection 127.0.0.1 -Port 6060\nTest-NetConnection HOST-LAN-IP -Port 6060">Copy commands <span>▢</span></button></div>
@@ -325,7 +352,7 @@ docker volume inspect ghost-vault-data</code></pre><button class="copy-button" d
         </section>
 
         <footer class="site-footer"><div class="footer-mark">GV</div><div><strong>Vaulter Field Journal</strong><p>A local-first guide for the people who keep the vault running.</p></div><div class="footer-links"><a href="https://github.com/Krish-006-19/vaulter" target="_blank" rel="noreferrer">Source ↗</a><a href="https://hub.docker.com/r/krish00619/ghost-vault" target="_blank" rel="noreferrer">Docker Hub ↗</a></div></footer>
-        <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Vaulter repository README, package scripts and Docker configuration.</span><span>LAST PREPARED · NOV 2026</span></div>
+        <div class="source-note"><span>FIELD NOTES / 001</span><span>Commands checked against the Vaulter repository README, package scripts and Docker configuration.</span><span>LAST UPDATED · DEC 03 2026</span></div>
       </div>
     </main>
   </div>
