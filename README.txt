@@ -33,7 +33,7 @@ CONTENT NOTES
   Vaulter GitHub Release; end users do not need Go. Six binaries are built for
   Windows/macOS/Linux on amd64/arm64, with SHA256SUMS.
 - The first helper release is published by running Actions → Build Vaulter LAN
-  helper on main with publish_release enabled; future v* tags publish assets.
+  helper on main with publish_release enabled (creates a helper-only lan-agent-vX.Y.Z release); future full-product v* tags publish assets.
 - Native non-Docker mode detects the host network address directly and does not
   require the Go helper.
 - Without the helper in Docker mode, users can still connect manually at
