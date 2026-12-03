@@ -19,6 +19,41 @@
   osTabs.forEach((tab) => tab.addEventListener('click', () => setOS(tab.dataset.os)));
   setOS('windows');
 
+  const lanHelperOS = document.getElementById('lan-helper-os');
+  const lanHelperCommand = document.getElementById('lan-helper-command');
+  const lanHelperTerminal = document.getElementById('lan-helper-terminal');
+  const lanHelperHint = document.getElementById('lan-helper-hint');
+  const lanHelperCommands = {
+    ubuntu: {
+      terminal: 'UBUNTU TERMINAL',
+      command: 'curl -fsSL https://raw.githubusercontent.com/Krish-006-19/vaulter/main/scripts/start-vaulter-lan.sh | sh',
+      hint: 'Run in a terminal on the Ubuntu computer hosting Docker. Keep this terminal open while using Vaulter.'
+    },
+    macos: {
+      terminal: 'macOS TERMINAL',
+      command: 'curl -fsSL https://raw.githubusercontent.com/Krish-006-19/vaulter/main/scripts/start-vaulter-lan.sh | sh',
+      hint: 'Run in Terminal on the Mac hosting Docker. This works on both Intel and Apple Silicon Macs. Keep Terminal open while using Vaulter.'
+    },
+    windows: {
+      terminal: 'WINDOWS POWERSHELL',
+      command: 'irm https://raw.githubusercontent.com/Krish-006-19/vaulter/main/scripts/start-vaulter-lan.ps1 | iex',
+      hint: 'Run in Windows PowerShell on the Windows computer hosting Docker. Keep the PowerShell window open while using Vaulter.'
+    }
+  };
+
+  function updateLanHelperCommand() {
+    const setup = lanHelperCommands[lanHelperOS.value];
+    lanHelperTerminal.textContent = setup.terminal;
+    lanHelperCommand.textContent = setup.command;
+    lanHelperHint.textContent = setup.hint;
+  }
+
+  lanHelperOS.addEventListener('change', updateLanHelperCommand);
+  document.getElementById('copy-lan-helper-command').addEventListener('click', (event) => {
+    copyText(lanHelperCommand.textContent, event.currentTarget);
+  });
+  updateLanHelperCommand();
+
   function showToast(message) {
     toastNode.textContent = message;
     toastNode.classList.add('show');
