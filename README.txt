@@ -29,12 +29,16 @@ CONTENT NOTES
 - Vault dashboard: TCP 6060 (LAN clients)
 - Optional peer discovery: UDP 41234
 - Persistent Docker volume: ghost-vault-data mounted at /app/data
-- Docker host LAN auto-detection requires the Go helper in vaulter/lan-agent.
-  It posts the host's detected private IPv4 address to 127.0.0.1:6061 and checks
-  every 30 seconds. Build it from the main branch with Go 1.23+; keep it running.
+- Docker host LAN auto-detection uses a prebuilt helper from the latest
+  Vaulter GitHub Release; end users do not need Go. Six binaries are built for
+  Windows/macOS/Linux on amd64/arm64, with SHA256SUMS.
+- The first helper release is published by running Actions → Build Vaulter LAN
+  helper on main with publish_release enabled; future v* tags publish assets.
 - Native non-Docker mode detects the host network address directly and does not
   require the Go helper.
-- No prebuilt LAN helper binaries are currently attached to Vaulter GitHub Releases.
+- Without the helper in Docker mode, users can still connect manually at
+  http://HOST-LAN-IP:6060 and enter the session access code; automatic address
+  display and QR generation require the helper.
 - Docker image tags shown in the journal at this update: latest, 0.1.1, 0.0.1.
 - LAN traffic uses HTTP/WebSocket rather than TLS, and stored files are not
   application-encrypted at rest. Keep the service on a trusted private network.
