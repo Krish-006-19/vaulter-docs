@@ -34,8 +34,7 @@ CONTENT NOTES
 - Docker host LAN auto-detection uses a prebuilt helper from the latest
   Vaulter GitHub Release; end users do not need Go. Six binaries are built for
   Windows/macOS/Linux on amd64/arm64, with SHA256SUMS.
-- The first helper release is published by running Actions → Build Vaulter LAN
-  helper on main with publish_release enabled (creates a helper-only lan-agent-vX.Y.Z release); future full-product v* tags publish assets.
+- Pushes to main that change the LAN helper or its workflow run tests, build all six platform binaries, and update the helper-only lan-agent-vX.Y.Z release automatically. Full-product v* tags also attach helper binaries to that product release.
 - Native non-Docker mode detects the host network address directly and does not
   require the Go helper.
 - Without the helper in Docker mode, users can still connect manually at
